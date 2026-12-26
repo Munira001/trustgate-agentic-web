@@ -1181,3 +1181,54 @@ export class App {
   }
 })();
 
+// Skiff-inspired interactive stacked window spring dance & smooth section focus
+(function bindSkiffDeckInteractions() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  const init = () => {
+    const appWindow = document.querySelector(".app-window");
+    const peekButtons = document.querySelectorAll("[data-deck-target]");
+    const sidebarLinks = document.querySelectorAll(".sidebar-link");
+
+    const focusSection = (targetId, triggerBtn) => {
+      const el = document.getElementById(targetId);
+      if (triggerBtn) {
+        triggerBtn.classList.add("is-bouncing");
+        setTimeout(() => triggerBtn.classList.remove("is-bouncing"), 360);
+      }
+      if (appWindow) {
+        appWindow.classList.add("deck-pulse");
+        setTimeout(() => appWindow.classList.remove("deck-pulse"), 360);
+      }
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.remove("section-flash");
+        void el.offsetWidth;
+        el.classList.add("section-flash");
+      }
+      sidebarLinks.forEach((link) => {
+        const href = link.getAttribute("href");
+        link.classList.toggle("is-active", href === `#${targetId}`);
+      });
+    };
+
+    peekButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        focusSection(btn.getAttribute("data-deck-target"), btn);
+      });
+    });
+
+    sidebarLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        sidebarLinks.forEach((item) => item.classList.remove("is-active"));
+        link.classList.add("is-active");
+      });
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+

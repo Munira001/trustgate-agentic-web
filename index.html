@@ -140,31 +140,64 @@
       </div>
 
       <div class="skiff-showcase-grid">
-        <!-- Left: Skiff Signature Stacked Layered App Windows -->
-        <div>
-          <div class="peek-window layer-3" aria-hidden="true">
+        <!-- Left: Skiff Signature Interactive Stacked Layered App Windows -->
+        <div class="skiff-deck" data-active-layer="main">
+          <button type="button" class="peek-window layer-3" data-deck-target="embed-badge" aria-label="Jump to TrustGate Badge">
             <span class="peek-left">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
-              TrustGate Badge
+              <span class="peek-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+              </span>
+              <strong>TrustGate Badge</strong>
+              <span class="peek-sub">trustgate-badge.js</span>
             </span>
-            <span class="peek-meta">trustgate-badge.js · self-verifying widget</span>
-          </div>
-          <div class="peek-window layer-2" aria-hidden="true">
+            <span class="peek-right">
+              <span class="peek-meta">Self-verifying widget</span>
+              <span class="peek-pill">Embed</span>
+            </span>
+          </button>
+
+          <button type="button" class="peek-window layer-2" data-deck-target="permission-gate" aria-label="Jump to Permission Gate">
             <span class="peek-left">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ef5a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
-              Permission Gate
+              <span class="peek-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+              </span>
+              <strong>Permission Gate</strong>
+              <span class="peek-sub">Allow · Ask · Block</span>
             </span>
-            <span class="peek-meta">Per-tool visitor consent · SHA-256 export</span>
-          </div>
+            <span class="peek-right">
+              <span class="peek-meta">Per-tool visitor consent</span>
+              <span class="peek-pill">Controls</span>
+            </span>
+          </button>
+
+          <button type="button" class="peek-window layer-1" data-deck-target="conformance-ledger" aria-label="Jump to Conformance Ledger">
+            <span class="peek-left">
+              <span class="peek-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+              </span>
+              <strong>Stage-1 Conformance</strong>
+              <span class="peek-sub">MVP Profile 0.3</span>
+            </span>
+            <span class="peek-right">
+              <span class="peek-meta">Manifest · CORS · Network</span>
+              <span class="peek-pill">Audit</span>
+            </span>
+          </button>
 
           <div class="app-window">
+            <div class="app-chrome">
+              <div class="traffic-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="chrome-url">trustgate-agentic-web.vercel.app · Browser-Native Inspector</div>
+              <span class="chrome-pill">MVP 0.3</span>
+            </div>
+            <div class="app-body">
             <aside class="app-sidebar" aria-label="Workbench views">
               <div class="sidebar-brand">
-                <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                  <rect width="28" height="28" rx="7" fill="#EF5A3C" />
-                  <path d="M14 6.8L20 9.4V14.3C20 17.8 17.5 20.5 14 21.6C10.5 20.5 8 17.8 8 14.3V9.4L14 6.8Z" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
-                  <path d="M11.4 14.2L13.1 15.9L16.7 12.1" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+                <span class="sidebar-logo-tile" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#050506" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
                 <div class="sidebar-brand-text">
                   <strong>TrustGate</strong>
                   <span>MVP 0.3 Inspector</span>
@@ -304,6 +337,7 @@
                   </div>
                 </section>
               </div>
+            </div>
             </div>
           </div>
         </div>
