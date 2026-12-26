@@ -1067,7 +1067,7 @@ export class App {
   static page = new TrustGateWorkbench();
 }
 
-// Cinematic 60fps dark architectural light & perspective grid canvas animation
+// Silky 60fps monochrome liquid-silver studio light & architectural grid canvas (visible behind frosted glass)
 (function startAmbientBackground() {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   const init = () => {
@@ -1093,14 +1093,64 @@ export class App {
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Pure matte obsidian base (zero neon/AI rainbow orbs)
-      ctx.fillStyle = "#000000";
+      // Pure obsidian matte studio base
+      ctx.fillStyle = "#030304";
       ctx.fillRect(0, 0, width, height);
 
-      // Ultra-subtle monochrome architectural hairline grid with gentle vertical drift
-      const spacing = 56;
-      const offsetY = (t * 6) % spacing;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.035)";
+      // Flowing monochrome platinum/silver caustic light plumes (zero neon/AI colors)
+      const plumes = [
+        {
+          x: width * (0.28 + Math.sin(t * 0.42) * 0.22),
+          y: height * (0.24 + Math.cos(t * 0.31) * 0.14),
+          r: Math.max(width, height) * 0.44,
+          a: 0.14,
+        },
+        {
+          x: width * (0.74 + Math.cos(t * 0.36) * 0.2),
+          y: height * (0.58 + Math.sin(t * 0.29) * 0.18),
+          r: Math.max(width, height) * 0.48,
+          a: 0.11,
+        },
+        {
+          x: width * (0.5 + Math.sin(t * 0.24 + 1.4) * 0.26),
+          y: height * (0.86 + Math.cos(t * 0.38) * 0.1),
+          r: Math.max(width, height) * 0.4,
+          a: 0.09,
+        },
+      ];
+
+      for (const p of plumes) {
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        g.addColorStop(0, `rgba(255, 255, 255, ${p.a})`);
+        g.addColorStop(0.42, `rgba(212, 212, 220, ${p.a * 0.36})`);
+        g.addColorStop(1, "rgba(3, 3, 4, 0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      // Silky undulating silver horizon wave ribbons
+      ctx.save();
+      for (let w = 0; w < 3; w++) {
+        ctx.beginPath();
+        const baseY = height * (0.28 + w * 0.26);
+        for (let x = 0; x <= width; x += 24) {
+          const y =
+            baseY +
+            Math.sin(x * 0.0032 + t * (0.7 + w * 0.18) + w * 1.6) * (36 + w * 12) +
+            Math.cos(x * 0.0018 - t * 0.45) * 22;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(255, 255, 255, ${0.065 - w * 0.014})`;
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Subtle monochrome architectural drafting grid with gentle drift
+      const spacing = 52;
+      const offsetY = (t * 8) % spacing;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.032)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = 0; x <= width; x += spacing) {
@@ -1113,15 +1163,8 @@ export class App {
       }
       ctx.stroke();
 
-      // Subtle top-center studio spotlight (pure neutral white, zero purple/neon)
-      const spot = ctx.createRadialGradient(width * 0.5, 0, 0, width * 0.5, 0, Math.max(width, height) * 0.55);
-      spot.addColorStop(0, "rgba(255, 255, 255, 0.055)");
-      spot.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = spot;
-      ctx.fillRect(0, 0, width, height);
-
       if (!reducedMotion) {
-        t += 0.012;
+        t += 0.014;
         window.requestAnimationFrame(drawFrame);
       }
     };
