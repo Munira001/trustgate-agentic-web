@@ -142,15 +142,14 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 13px;
-  border-radius: 6px;
-  background: rgba(139, 92, 246, 0.14);
-  border: 1px solid rgba(167, 139, 250, 0.28);
-  box-shadow: 0 0 42px rgba(139, 92, 246, 0.28);
-  color: rgba(255, 255, 255, 0.88);
+  padding: 5px 12px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85);
   font-family: var(--font-mono);
-  font-size: 12px;
-  margin-bottom: 30px;
+  font-size: 11.5px;
+  margin-bottom: 28px;
 }
 
 .caret {
@@ -253,29 +252,49 @@ input {
   color: rgba(255, 255, 255, 0.45);
 }
 
-.basedash-footer-badge {
+.provider-strip {
   position: relative;
   z-index: 2;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
-.spec-pill-dark {
+.provider-strip-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.provider-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.provider-item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  border-radius: 10px;
-  background: #111114;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 12px;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  transition: color 0.15s ease;
 }
 
-.spec-pill-dark span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.5);
+.provider-item:hover {
+  color: #ffffff;
 }
 
 /* =========================================================
