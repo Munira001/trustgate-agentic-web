@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrustGate — The Safety Label &amp; Permission Shield for AI Websites</title>
+  <title>TrustGate — Privacy-First Safety Label &amp; Permission Shield for AI Websites</title>
   <meta
     name="description"
     content="Inspect any Open Agentic Website's manifest and agent network in your browser, scan for prompt-injection and over-privileged tools, control per-tool permissions, and embed a live TrustGate badge."
@@ -12,274 +12,233 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">TG</span>
+  <!-- Floating Skiff-Style Black Pill Navbar -->
+  <div class="nav-wrap">
+    <header class="skiff-nav">
+      <a class="skiff-brand" href="#top">
+        <span class="skiff-orb" aria-hidden="true">TG</span>
         <span>TrustGate</span>
-        <span class="brand-spec">MVP 0.3</span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
+      <nav class="skiff-nav-links" aria-label="Primary navigation">
         <a href="#safety-label">Safety Label</a>
         <a href="#conformance-ledger">Conformance</a>
-        <a href="#permission-gate">Permission Gate</a>
-        <a href="#embed-badge">Embed Badge</a>
-        <a href="#assistant">3-Agent Assistant</a>
+        <a href="#permission-gate">Permissions</a>
+        <a href="#embed-badge">Badge</a>
+        <a href="#assistant">3-Agent AI</a>
       </nav>
-      <a class="nav-cta" href="#assistant">Ask Auditor</a>
-    </div>
-  </header>
+      <a class="skiff-nav-cta" href="#assistant">Ask Auditor</a>
+    </header>
+  </div>
 
-  <main id="top" class="container">
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero-eyebrow">
-        <span class="hero-dot" aria-hidden="true"></span>
-        <span>Open Agentic Web · Client-Side Security &amp; Conformance</span>
-      </div>
+  <!-- SKIFF-INSPIRED ARCHITECTURAL WHITE CANVAS + STACKED APP WORKSPACE -->
+  <main id="top" class="skiff-stage">
+    <div class="skiff-sheet">
+      <section class="hero-center" aria-labelledby="hero-heading">
+        <h1 id="hero-heading" class="hero-title">
+          Privacy-first <span class="accent">safety label</span><br />for AI websites.
+        </h1>
+        <p class="hero-subtitle">
+          Inspect any Open Agentic Website's manifest and agent network in your browser before
+          sharing your API key — catch prompt injections and lock down every tool permission.
+        </p>
 
-      <div class="hero-grid">
-        <div>
-          <h1 id="hero-heading">
-            The <em>Safety Label</em> &amp; Permission Shield for AI Websites.
-          </h1>
-          <p class="hero-lead">
-            Before running a stranger's AI agent in your browser with your API key, inspect its
-            <code>agent-manifest.json</code> and network graph in two seconds. Catch prompt
-            injections, verify MVP Profile 0.3 conformance, and lock down every tool permission.
-          </p>
-        </div>
-
-        <aside class="hero-trust-strip" aria-label="Privacy guarantees">
-          <div class="trust-strip-row">
-            <span>Execution model</span>
-            <strong>100% In-Browser</strong>
-          </div>
-          <div class="trust-strip-row">
-            <span>Your LLM API key</span>
-            <strong>Direct BYOK · Never Stored</strong>
-          </div>
-          <div class="trust-strip-row">
-            <span>Peer policy</span>
-            <strong>Closed · Consent-Gated</strong>
-          </div>
-        </aside>
-      </div>
-
-      <!-- Precision Audit Bar -->
-      <div class="audit-bar-card">
-        <form id="audit-form" class="audit-form" aria-label="Audit an Open Agentic Website">
-          <div class="audit-input-wrap">
-            <span class="audit-input-prefix">URL</span>
-            <input
-              id="audit-url-input"
-              class="audit-input"
-              type="url"
-              placeholder="https://any-open-agentic-site.example/"
-              aria-label="Open Agentic Website URL to inspect"
-              required
-            />
-          </div>
-          <button type="submit" class="btn btn-primary">Audit Live Site</button>
+        <form id="audit-form" class="hero-audit-form" aria-label="Audit an Open Agentic Website">
+          <input
+            id="audit-url-input"
+            class="hero-audit-input"
+            type="url"
+            placeholder="https://any-open-agentic-site.example/"
+            aria-label="Open Agentic Website URL to inspect"
+            required
+          />
+          <button type="submit" class="hero-audit-btn">Audit Live Site →</button>
         </form>
 
-        <div class="audit-presets">
-          <div class="preset-group">
-            <span class="preset-label">Quick test:</span>
-            <button id="preset-self" type="button" class="chip-btn is-active">
-              Audit TrustGate (Live Self-Check)
-            </button>
-            <button id="preset-attack" type="button" class="chip-btn">
-              Load Prompt-Injection Attack Fixture
-            </button>
-          </div>
-          <span id="audit-status-line" class="audit-status-line" role="status">
-            Running initial live self-audit…
-          </span>
+        <div class="hero-micro">
+          <span>100% in-browser · BYOK · MVP 0.3</span>
+          <button id="preset-self" type="button" class="chip-btn is-active">
+            Live Self-Check
+          </button>
+          <button id="preset-attack" type="button" class="chip-btn">
+            Prompt-Injection Fixture
+          </button>
         </div>
-      </div>
-    </section>
+        <span id="audit-status-line" class="audit-status-line" role="status">
+          Running initial live self-audit…
+        </span>
+      </section>
 
-    <!-- 01: Plain-English Safety & Privacy Label -->
-    <section id="safety-label" class="section" aria-labelledby="safety-label-heading">
-      <div class="section-head">
-        <div>
-          <div class="section-index">01 · Human-First Safety Label</div>
-          <h2 id="safety-label-heading" class="section-title">What this AI website can actually do</h2>
-          <p class="section-sub">
-            Plain-English answers translated live from the site's public manifest and agent graph.
-          </p>
+      <!-- Stacked Layered App Windows (Skiff Signature) -->
+      <div class="stacked-deck">
+        <div class="peek-window layer-3" aria-hidden="true">
+          <span class="peek-left"><span class="app-dot green">B</span> TrustGate Badge</span>
+          <span class="peek-meta">trustgate-badge.js · zero-dependency community widget</span>
         </div>
-      </div>
+        <div class="peek-window layer-2" aria-hidden="true">
+          <span class="peek-left"><span class="app-dot amber">P</span> Permission Gate</span>
+          <span class="peek-meta">Least-privilege per-tool visitor consent · SHA-256 export</span>
+        </div>
 
-      <div class="label-banner">
-        <div class="label-banner-top">
-          <div class="audited-target">
-            <div class="audited-target-title">
-              <span id="audited-brand">TrustGate</span>
-              <span id="audited-verdict-badge" class="badge badge-pass">Stage-1 Ready</span>
+        <!-- Front Interactive Two-Pane App Window -->
+        <div class="app-window">
+          <aside class="app-sidebar" aria-label="Workbench views">
+            <div class="sidebar-brand">
+              <span class="app-dot blue">TG</span>
+              <div class="sidebar-brand-text">
+                <strong>TrustGate Inspector</strong>
+                <span>MVP Profile 0.3</span>
+              </div>
             </div>
-            <span id="audited-url" class="audited-target-url">Loading target…</span>
-          </div>
 
-          <div class="score-cluster">
-            <div class="score-pill">
-              <span>Conformance</span>
-              <strong id="conformance-score">—</strong>
-            </div>
-            <div class="score-pill">
-              <span>Security</span>
-              <strong id="security-score">—</strong>
-            </div>
-          </div>
-        </div>
-
-        <div id="safety-cards-grid" class="safety-cards"></div>
-      </div>
-    </section>
-
-    <!-- 02: Conformance Ledger & AI Security Scanner -->
-    <section id="conformance-ledger" class="section" aria-labelledby="ledger-heading">
-      <div class="section-head">
-        <div>
-          <div class="section-index">02 · Technical Verification</div>
-          <h2 id="ledger-heading" class="section-title">MVP Profile 0.3 Ledger &amp; Risk Scanner</h2>
-          <p class="section-sub">
-            Automated Stage-1 spec checks alongside static prompt-injection and exfiltration analysis.
-          </p>
-        </div>
-      </div>
-
-      <div class="workbench-grid">
-        <article class="card">
-          <div class="card-header">
-            <h3 class="card-title">Stage-1 Conformance Checklist</h3>
-            <span class="badge badge-neutral">MVP 0.3</span>
-          </div>
-          <div class="card-body">
-            <ul id="conformance-list" class="ledger-list"></ul>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <h3 class="card-title">AI Security &amp; Prompt-Injection Findings</h3>
-            <span id="findings-count" class="badge badge-pass">0 risks</span>
-          </div>
-          <div class="card-body">
-            <div id="findings-list" class="ledger-list"></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 03: Per-Tool Permission Gate & Signed Report Export -->
-    <section id="permission-gate" class="section" aria-labelledby="perm-heading">
-      <div class="section-head">
-        <div>
-          <div class="section-index">03 · Visitor Control</div>
-          <h2 id="perm-heading" class="section-title">Per-Tool Permission Gate</h2>
-          <p class="section-sub">
-            Decide which discovered <code>website_*</code> tools can run automatically, ask first,
-            or stay blocked — then export a SHA-256 hashed Trust Report.
-          </p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Discovered Agent Tools</h3>
-          <span class="badge badge-neutral">Least-Privilege Policy</span>
-        </div>
-        <div class="card-body">
-          <div id="permission-list" class="perm-list"></div>
-
-          <div class="export-bar">
-            <span id="export-digest-line" class="export-digest">
-              Export generates a SHA-256 hashed Trust Report after explicit confirmation.
-            </span>
-            <button id="export-report-btn" type="button" class="btn btn-dark">
-              Export Signed Trust Report (JSON)
+            <button id="export-report-btn" type="button" class="sidebar-action">
+              ↓ Export Trust Report
             </button>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 04: Reusable Open-Source Community Widget -->
-    <section id="embed-badge" class="section" aria-labelledby="badge-heading">
-      <div class="section-head">
-        <div>
-          <div class="section-index">04 · Reusable Community Tool</div>
-          <h2 id="badge-heading" class="section-title">Drop-in TrustGate Verification Badge</h2>
-          <p class="section-sub">
-            Any Open Agentic Website builder can embed one zero-dependency script to display a live,
-            self-verifying MVP 0.3 badge.
-          </p>
-        </div>
-      </div>
-
-      <div class="widget-grid">
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">Live Widget Preview (Running on This Page)</h3>
-            <span class="badge badge-pass">Live</span>
-          </div>
-          <div class="card-body">
-            <div class="widget-preview-stage">
-              <div id="badge-live-preview"></div>
-              <p class="section-sub">
-                This pill is rendered live by <code>./trustgate-badge.js</code> fetching this
-                site's own <code>agent-manifest.json</code>. Clicking it opens a full audit.
-              </p>
+            <div>
+              <div class="sidebar-group-label">Audit Workspace</div>
+              <div class="sidebar-nav">
+                <a class="sidebar-link is-active" href="#safety-label">
+                  <span>Safety Label</span>
+                  <span class="sidebar-count">4</span>
+                </a>
+                <a class="sidebar-link" href="#conformance-ledger">
+                  <span>Conformance</span>
+                  <span class="sidebar-count">6</span>
+                </a>
+                <a class="sidebar-link" href="#conformance-ledger">
+                  <span>Security Risks</span>
+                  <span id="findings-count" class="badge badge-pass">0 risks</span>
+                </a>
+                <a class="sidebar-link" href="#permission-gate">
+                  <span>Permission Gate</span>
+                  <span class="sidebar-count">Gate</span>
+                </a>
+                <a class="sidebar-link" href="#embed-badge">
+                  <span>Embed Badge</span>
+                  <span class="sidebar-count">JS</span>
+                </a>
+                <a class="sidebar-link" href="#assistant">
+                  <span>3-Agent Assistant</span>
+                  <span class="sidebar-count">AI</span>
+                </a>
+              </div>
             </div>
-          </div>
-        </div>
+          </aside>
 
-        <div class="card">
-          <div class="card-header">
-            <h3 class="card-title">1-Line Embed Code</h3>
-            <button id="copy-widget-btn" type="button" class="btn btn-ghost">
-              Copy embed snippet
-            </button>
-          </div>
-          <div class="card-body">
-            <pre id="widget-code-snippet" class="code-box">&lt;div id="trustgate-badge"&gt;&lt;/div&gt;
+          <div class="app-main">
+            <div class="app-toolbar">
+              <div class="target-meta">
+                <div class="target-title-row">
+                  <strong id="audited-brand">TrustGate</strong>
+                  <span id="audited-verdict-badge" class="badge badge-pass">Stage-1 Ready</span>
+                </div>
+                <span id="audited-url" class="target-url">Loading target…</span>
+              </div>
+
+              <div class="score-strip">
+                <div class="score-box">
+                  <span>Conformance</span>
+                  <strong id="conformance-score">—</strong>
+                </div>
+                <div class="score-box">
+                  <span>Security</span>
+                  <strong id="security-score">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-pane">
+              <!-- Safety Label -->
+              <section id="safety-label" aria-label="Plain-English Safety Label">
+                <h2 class="pane-section-title">
+                  <span>Plain-English Safety &amp; Privacy Label</span>
+                  <span>Live Manifest Read</span>
+                </h2>
+                <div id="safety-cards-grid" class="safety-cards"></div>
+              </section>
+
+              <!-- Conformance & Security Findings -->
+              <section id="conformance-ledger" class="split-rows" aria-label="Conformance and Security Findings">
+                <div>
+                  <h2 class="pane-section-title">
+                    <span>Stage-1 Conformance</span>
+                    <span>MVP 0.3</span>
+                  </h2>
+                  <ul id="conformance-list" class="ledger-list"></ul>
+                </div>
+                <div>
+                  <h2 class="pane-section-title">
+                    <span>Prompt-Injection &amp; Risk Scan</span>
+                    <span>Static Analysis</span>
+                  </h2>
+                  <div id="findings-list" class="ledger-list"></div>
+                </div>
+              </section>
+
+              <!-- Permission Gate -->
+              <section id="permission-gate" aria-label="Per-Tool Permission Gate">
+                <h2 class="pane-section-title">
+                  <span>Per-Tool Permission Gate</span>
+                  <span>Visitor Consent Policy</span>
+                </h2>
+                <div id="permission-list" class="perm-list"></div>
+                <div class="export-bar">
+                  <span id="export-digest-line" class="export-digest">
+                    Export generates a SHA-256 hashed Trust Report after explicit confirmation.
+                  </span>
+                </div>
+              </section>
+
+              <!-- Reusable Community Widget -->
+              <section id="embed-badge" aria-label="Reusable TrustGate Badge">
+                <h2 class="pane-section-title">
+                  <span>Reusable Community Widget (trustgate-badge.js)</span>
+                  <button id="copy-widget-btn" type="button" class="btn-outline">
+                    Copy embed snippet
+                  </button>
+                </h2>
+                <div class="badge-strip">
+                  <div>
+                    <div id="badge-live-preview"></div>
+                  </div>
+                  <pre id="widget-code-snippet" class="code-box">&lt;div id="trustgate-badge"&gt;&lt;/div&gt;
 &lt;script src="https://trustgate-agentic-web.vercel.app/trustgate-badge.js"
         data-site="self"
         data-target="#trustgate-badge"&gt;&lt;/script&gt;</pre>
+                </div>
+              </section>
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </main>
 
-    <!-- 05: Embedded 3-Agent Open Agentic Web Browser Runtime -->
-    <section id="assistant" class="section" aria-labelledby="assistant-heading">
-      <div class="section-head">
-        <div>
-          <div class="section-index">05 · Live 3-Agent Browser Network</div>
-          <h2 id="assistant-heading" class="section-title">Ask TrustGate</h2>
-          <p class="section-sub">
-            Powered by <code>trustgate_front</code>, <code>spec_conformance_auditor</code>, and
-            <code>security_risk_analyst</code> running directly in your browser.
-          </p>
+  <!-- BASEDASH-INSPIRED OBSIDIAN AI-NATIVE 3-AGENT AUDITOR BAND -->
+  <section id="assistant" class="basedash-band" aria-labelledby="assistant-heading">
+    <div class="basedash-inner">
+      <div class="basedash-hero">
+        <div class="basedash-pill">
+          Ask trustgate_front · spec_conformance_auditor · security_risk_analyst
         </div>
+        <h2 id="assistant-heading" class="basedash-title">
+          The AI-native Agentic Trust &amp; Conformance Auditor
+        </h2>
+        <p class="basedash-sub">
+          Bring your own LLM key directly in the browser. Your messages go only to the provider you
+          choose — and irreversible exports always ask for your confirmation first.
+        </p>
       </div>
 
-      <div class="assistant-card">
-        <p class="assistant-note">
-          Your messages and audited manifest data go only to the LLM provider you choose in Model
-          Settings below. Exporting a Trust Report always asks for your explicit confirmation first.
-        </p>
+      <div class="basedash-console">
         <p id="assistant-status" role="status">
-          Connecting TrustGate's browser runtime… If this message stays, you can still use every
-          audit and permission tool above.
+          Connecting TrustGate's 3-agent browser runtime…
         </p>
 
         <div id="agent-app">
@@ -291,8 +250,8 @@
           <div data-ns-slot="settings"></div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <dialog id="tg-confirm-dialog" class="tg-dialog" aria-labelledby="tg-dialog-title">
     <div class="tg-dialog-body">
@@ -300,17 +259,16 @@
       <p class="tg-dialog-copy"></p>
       <div class="tg-dialog-details"></div>
       <div class="tg-dialog-actions">
-        <button type="button" class="btn btn-ghost" data-dialog-decline>Don't export</button>
-        <button type="button" class="btn btn-primary" data-dialog-confirm>Export Trust Report</button>
+        <button type="button" class="btn-outline" data-dialog-decline>Don't export</button>
+        <button type="button" class="btn-solid-dark" data-dialog-confirm>Export Trust Report</button>
       </div>
     </div>
   </dialog>
 
-  <footer class="footer">
-    <div class="footer-inner">
+  <footer class="site-footer">
+    <div class="site-footer-inner">
       <span>TrustGate · Built for the Open Agentic Web Challenge (MVP Profile 0.3)</span>
       <span>
-        Public files:
         <a href="./agent-manifest.json">agent-manifest.json</a> ·
         <a href="./trustgate.network.json">trustgate.network.json</a> ·
         <a href="./links.json">links.json</a> ·
