@@ -121,7 +121,7 @@ a {
 .basedash-hero-section {
   position: relative;
   z-index: 2;
-  min-height: 86vh;
+  min-height: min(86vh, 820px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
