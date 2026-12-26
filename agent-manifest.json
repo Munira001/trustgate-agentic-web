@@ -1,0 +1,83 @@
+{
+  "brand": "TrustGate — Open Agentic Trust & Permission Auditor",
+  "networks": [
+    {
+      "name": "trustgate",
+      "front_man": "trustgate_front",
+      "hocon": "./trustgate.network.json",
+      "description": "Inspect any Open Agentic Website's manifest and network graph, scan for prompt-injection and capability risks, manage per-tool consent permissions, and export a Trust Report.",
+      "tags": [
+        "agentified-website",
+        "trust",
+        "security",
+        "conformance"
+      ],
+      "sample_queries": [
+        "Run a live self-audit on this TrustGate site and summarize the conformance score.",
+        "Load the prompt-injection security benchmark fixture and explain every risk found.",
+        "Block the risky irreversible tool in the Permission Gate and show the updated policy.",
+        "What does Open Agentic Web MVP Profile 0.3 require for agent-manifest.json and CORS?",
+        "Export a signed Trust Report for the currently audited site."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Reads public HTTPS manifests for inspection only; never executes remote peer agents without explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "trustgate",
+    "front_man": "trustgate_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#B85D3B"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "trustgate",
+        "front_man": "trustgate_front",
+        "aliases": [
+          "trustgate",
+          "trustgate_front"
+        ],
+        "url": "trustgate"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workbench_state",
+      "audit_agentic_site",
+      "load_sample_audit",
+      "set_tool_permission",
+      "export_trust_certificate"
+    ]
+  }
+}

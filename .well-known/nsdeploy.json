@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "trustgate",
+      "front_man": "trustgate_front",
+      "aliases": [
+        "trustgate",
+        "trustgate_front"
+      ],
+      "url": "trustgate"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
