@@ -1,25 +1,23 @@
 :root {
-  --white: #ffffff;
-  --grid-bg: #f6f6f7;
-  --grid-line: rgba(17, 17, 19, 0.045);
-  --ink: #111113;
-  --ink-2: #52525b;
-  --ink-3: #8c8c96;
-  --border: #e6e6ea;
-  --border-soft: #f0f0f3;
-  --skiff-orange: #ef5a3c;
-  --skiff-orange-hover: #dc482a;
-  --skiff-orange-soft: #fff2ef;
-  --obsidian: #08080a;
-  --obsidian-surface: #111115;
-  --obsidian-border: rgba(255, 255, 255, 0.1);
-  --basedash-glow: rgba(139, 92, 246, 0.24);
-  --pass: #15803d;
-  --pass-bg: #ecfdf3;
-  --warn: #b45309;
-  --warn-bg: #fffbeb;
-  --fail: #dc2626;
-  --fail-bg: #fef2f2;
+  --bg-void: #050507;
+  --bg-obsidian: #0a0a0e;
+  --bg-panel: #101016;
+  --bg-elevated: #15151d;
+  --bg-hover: #1b1b26;
+  --ink: #f5f5f7;
+  --ink-2: #a1a1b0;
+  --ink-3: #686878;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-soft: rgba(255, 255, 255, 0.055);
+  --accent-coral: #f05d3e;
+  --accent-violet: #8b5cf6;
+  --pass: #34d399;
+  --pass-bg: rgba(16, 185, 129, 0.12);
+  --warn: #fbbf24;
+  --warn-bg: rgba(245, 158, 11, 0.13);
+  --fail: #f87171;
+  --fail-bg: rgba(239, 68, 68, 0.14);
   --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -33,7 +31,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: var(--white);
+  background: var(--bg-void);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -42,10 +40,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--bg-void);
   color: var(--ink);
   font-size: 14.5px;
   line-height: 1.5;
+  overflow-x: hidden;
 }
 
 a {
@@ -59,7 +58,24 @@ input {
 }
 
 /* =========================================================
-   SKIFF FLOATING BLACK PILL NAVBAR
+   CINEMATIC AMBIENT VIDEO-LIKE BACKGROUND CANVAS
+   ========================================================= */
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   FLOATING FROSTED OBSIDIAN NAVBAR (SKIFF + BASEDASH)
    ========================================================= */
 .nav-wrap {
   position: fixed;
@@ -77,14 +93,17 @@ input {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 20px;
-  background: #141416;
-  color: rgba(255, 255, 255, 0.78);
-  padding: 6px 7px 6px 10px;
+  gap: 22px;
+  background: rgba(14, 14, 19, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--ink-2);
+  padding: 6px 7px 6px 12px;
   border-radius: 999px;
+  border: 1px solid var(--border-strong);
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.16),
-    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    0 18px 44px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   font-size: 13px;
   font-weight: 500;
 }
@@ -92,25 +111,11 @@ input {
 .skiff-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: #ffffff;
+  gap: 9px;
+  color: var(--ink);
   font-weight: 600;
   letter-spacing: -0.02em;
   padding-right: 4px;
-}
-
-.skiff-orb {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ff7d5e, var(--skiff-orange) 70%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #141416;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
 }
 
 .skiff-nav-links {
@@ -129,7 +134,7 @@ input {
 
 .skiff-nav-cta {
   background: #ffffff;
-  color: #111113;
+  color: #09090c;
   padding: 7px 14px;
   border-radius: 999px;
   font-size: 12.5px;
@@ -138,81 +143,107 @@ input {
 }
 
 .skiff-nav-cta:hover {
-  background: #f4f4f6;
+  background: #e9e9ef;
 }
 
 /* =========================================================
-   SKIFF ARCHITECTURAL DRAFTING GRID + WHITE CANVAS HERO
+   HERO STAGE (BASEDASH OBSIDIAN + SKIFF GEOMETRIC PRECISION)
    ========================================================= */
-.skiff-stage {
-  background-color: var(--grid-bg);
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
-  padding: 86px 24px 72px;
-  border-bottom: 1px solid var(--border);
+.hero-stage {
+  padding: 124px 24px 76px;
 }
 
-.skiff-sheet {
+.hero-inner {
   max-width: 1180px;
   margin: 0 auto;
-  background: var(--white);
-  border-radius: 24px;
-  border: 1px solid rgba(17, 17, 19, 0.08);
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.03),
-    0 24px 64px rgba(17, 17, 19, 0.06);
-  padding: 64px 40px 44px;
-  overflow: hidden;
 }
 
 .hero-center {
   text-align: center;
-  max-width: 720px;
-  margin: 0 auto 44px;
+  max-width: 760px;
+  margin: 0 auto 56px;
+}
+
+.basedash-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.13);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  box-shadow: 0 0 36px rgba(139, 92, 246, 0.22);
+  color: #ebe6ff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-bottom: 24px;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-coral);
+  box-shadow: 0 0 10px var(--accent-coral);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
 }
 
 .hero-title {
-  margin: 0 0 14px;
-  font-size: clamp(38px, 5vw, 56px);
-  line-height: 1.06;
-  letter-spacing: -0.04em;
-  font-weight: 600;
-  color: var(--ink);
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5.4vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.72) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-title .accent {
-  color: var(--skiff-orange);
+  background: linear-gradient(95deg, #ff7c5c 0%, #f05d3e 55%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-subtitle {
-  margin: 0 auto 28px;
+  margin: 0 auto 30px;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--ink-2);
-  max-width: 52ch;
+  max-width: 54ch;
 }
 
-/* Centered Skiff-style Command Pill + Black CTA */
+/* Dark Frosted Command Bar + Sharp White CTA */
 .hero-audit-form {
   display: flex;
   align-items: center;
   gap: 8px;
-  max-width: 620px;
-  margin: 0 auto 14px;
-  background: #fafafa;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 5px 5px 5px 18px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  max-width: 640px;
+  margin: 0 auto 16px;
+  background: rgba(18, 18, 25, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 6px 6px 6px 16px;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .hero-audit-form:focus-within {
-  background: var(--white);
-  border-color: var(--skiff-orange);
-  box-shadow: 0 0 0 4px rgba(239, 90, 60, 0.12);
+  border-color: rgba(167, 139, 250, 0.6);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.5),
+    0 0 0 4px rgba(139, 92, 246, 0.16);
 }
 
 .hero-audit-input {
@@ -220,17 +251,22 @@ input {
   border: none;
   background: transparent;
   outline: none;
-  font-size: 14px;
-  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: #ffffff;
   min-width: 0;
+}
+
+.hero-audit-input::placeholder {
+  color: var(--ink-3);
 }
 
 .hero-audit-btn {
   border: none;
-  background: #141416;
-  color: #ffffff;
+  background: #ffffff;
+  color: #09090c;
   padding: 10px 18px;
-  border-radius: 999px;
+  border-radius: 10px;
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
@@ -239,7 +275,7 @@ input {
 }
 
 .hero-audit-btn:hover {
-  background: #27272c;
+  background: #e9e9f0;
 }
 
 .hero-micro {
@@ -254,9 +290,9 @@ input {
 
 .chip-btn {
   border: 1px solid var(--border);
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--ink-2);
-  padding: 4px 11px;
+  padding: 5px 12px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
@@ -265,56 +301,122 @@ input {
 }
 
 .chip-btn:hover {
-  border-color: #c8c8d0;
-  color: var(--ink);
+  border-color: var(--border-strong);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .chip-btn.is-active {
-  background: var(--skiff-orange-soft);
-  border-color: rgba(239, 90, 60, 0.35);
-  color: var(--skiff-orange);
+  background: rgba(240, 93, 62, 0.15);
+  border-color: rgba(240, 93, 62, 0.45);
+  color: #ff8e75;
 }
 
 .audit-status-line {
   display: block;
-  margin-top: 10px;
+  margin-top: 12px;
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--ink-3);
 }
 
 /* =========================================================
-   SKIFF SIGNATURE STACKED LAYERED APP WINDOWS
+   SPACE BLACK MACBOOK PRO HARDWARE FRAME + SKIFF STACKED WINDOWS
    ========================================================= */
-.stacked-deck {
-  max-width: 1040px;
+.macbook-stage {
+  max-width: 1120px;
   margin: 0 auto;
 }
 
+.macbook-lid {
+  background: linear-gradient(180deg, #25252e 0%, #14141a 4%, #0c0c10 100%);
+  border-radius: 26px 26px 14px 14px;
+  padding: 14px 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.78),
+    0 0 80px rgba(139, 92, 246, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  position: relative;
+}
+
+.macbook-camera {
+  width: 84px;
+  height: 12px;
+  background: #060608;
+  border-radius: 0 0 10px 10px;
+  margin: -14px auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: none;
+}
+
+.macbook-camera::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #1c2838;
+  box-shadow: inset 0 0 2px #4c6ef5;
+}
+
+.macbook-screen {
+  background: linear-gradient(180deg, #0d0d13 0%, #09090d 100%);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 18px 18px 20px;
+  overflow: hidden;
+}
+
+.macbook-base {
+  height: 16px;
+  width: 103%;
+  margin-left: -1.5%;
+  background: linear-gradient(180deg, #2d2d36 0%, #1c1c23 55%, #111116 100%);
+  border-radius: 3px 3px 16px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+.macbook-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 132px;
+  height: 5px;
+  background: #0d0d12;
+  border-radius: 0 0 6px 6px;
+}
+
+/* Skiff Stacked Dark App Windows inside MacBook Screen */
 .peek-window {
-  background: var(--white);
+  background: rgba(24, 24, 33, 0.82);
   border: 1px solid var(--border);
   border-bottom: none;
-  border-radius: 14px 14px 0 0;
-  padding: 10px 18px;
+  border-radius: 12px 12px 0 0;
+  padding: 9px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--ink-2);
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.02);
 }
 
 .peek-window.layer-3 {
-  width: 88%;
+  width: 90%;
   margin: 0 auto;
-  background: #fcfcfd;
+  opacity: 0.72;
 }
 
 .peek-window.layer-2 {
-  width: 94%;
+  width: 95%;
   margin: 0 auto;
-  background: #fefefe;
+  opacity: 0.88;
 }
 
 .peek-left {
@@ -325,50 +427,67 @@ input {
   color: var(--ink);
 }
 
-.app-dot {
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.app-dot.green { background: #16a34a; }
-.app-dot.amber { background: #ea580c; }
-.app-dot.blue { background: #2563eb; }
-
 .peek-meta {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--ink-3);
 }
 
-/* Main Front Interactive App Window (Skiff Mail Two-Pane Style) */
+/* Main Front Interactive macOS Dark App Window */
 .app-window {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
   box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.04),
-    0 24px 48px rgba(17, 17, 19, 0.08);
-  display: grid;
-  grid-template-columns: 224px minmax(0, 1fr);
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
+}
+
+.window-chrome {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.traffic-lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tl {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.tl.red { background: #ff5f57; }
+.tl.yellow { background: #febc2e; }
+.tl.green { background: #28c840; }
+
+.chrome-title {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.app-body-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
   min-height: 540px;
 }
 
 .app-sidebar {
-  background: #fafafa;
+  background: rgba(8, 8, 12, 0.65);
   border-right: 1px solid var(--border-soft);
-  padding: 18px 14px;
+  padding: 16px 12px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .sidebar-brand {
@@ -385,37 +504,42 @@ input {
 
 .sidebar-brand-text strong {
   font-size: 13px;
+  color: var(--ink);
   line-height: 1.2;
 }
 
 .sidebar-brand-text span {
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   color: var(--ink-3);
 }
 
 .sidebar-action {
   width: 100%;
-  border: 1px solid var(--border);
-  background: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--ink);
   padding: 8px 12px;
   border-radius: 9px;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-  transition: all 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .sidebar-action:hover {
-  border-color: #cfcfe0;
-  background: #fdfdfe;
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .sidebar-group-label {
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--ink-3);
   padding: 0 8px 4px;
@@ -435,28 +559,29 @@ input {
   font-size: 13px;
   font-weight: 500;
   color: var(--ink-2);
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  text-align: left;
-  width: 100%;
   transition: background 0.12s ease, color 0.12s ease;
 }
 
+.sidebar-link-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
 .sidebar-link:hover {
-  background: #f1f1f4;
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
 }
 
 .sidebar-link.is-active {
-  background: #ededf1;
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
   font-weight: 600;
 }
 
 .sidebar-count {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--ink-3);
 }
 
@@ -467,13 +592,14 @@ input {
 }
 
 .app-toolbar {
-  padding: 16px 24px;
+  padding: 16px 22px;
   border-bottom: 1px solid var(--border-soft);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  background: rgba(255, 255, 255, 0.015);
 }
 
 .target-meta {
@@ -492,6 +618,7 @@ input {
 
 .target-title-row strong {
   font-size: 15px;
+  color: #ffffff;
   letter-spacing: -0.015em;
 }
 
@@ -512,7 +639,7 @@ input {
   padding: 6px 12px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: #fafafa;
+  background: var(--bg-elevated);
   display: flex;
   align-items: baseline;
   gap: 8px;
@@ -528,28 +655,28 @@ input {
   font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 600;
-  color: var(--ink);
+  color: #ffffff;
 }
 
 .app-pane {
-  padding: 20px 24px 26px;
+  padding: 20px 22px 26px;
   display: grid;
   gap: 22px;
 }
 
 .pane-section-title {
   margin: 0 0 10px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-family: var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--ink-3);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-/* Human-First 4-Card Safety Label */
+/* Safety Cards */
 .safety-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -557,10 +684,10 @@ input {
 }
 
 .safety-card {
-  padding: 14px 15px;
+  padding: 14px 16px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fcfcfd;
+  background: var(--bg-elevated);
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -577,9 +704,10 @@ input {
 .safety-card-verdict {
   font-size: 13.5px;
   font-weight: 600;
+  color: #ffffff;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .safety-card-desc {
@@ -605,13 +733,13 @@ input {
 .badge-pass { background: var(--pass-bg); color: var(--pass); }
 .badge-warn { background: var(--warn-bg); color: var(--warn); }
 .badge-fail { background: var(--fail-bg); color: var(--fail); }
-.badge-neutral { background: #f1f1f4; color: var(--ink-2); }
+.badge-neutral { background: rgba(255, 255, 255, 0.08); color: var(--ink-2); }
 
-/* Ledger & Findings (Clean Skiff Inbox Rows) */
+/* Ledger & Findings */
 .split-rows {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 16px;
+  gap: 14px;
 }
 
 .ledger-list {
@@ -621,7 +749,7 @@ input {
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-  background: var(--white);
+  background: var(--bg-elevated);
 }
 
 .ledger-item {
@@ -675,13 +803,14 @@ input {
 .finding-title {
   font-size: 13px;
   font-weight: 600;
+  color: #ffffff;
 }
 
 .finding-evidence {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ink-2);
-  background: #fafafa;
+  color: #d4d4e0;
+  background: rgba(0, 0, 0, 0.38);
   border: 1px solid var(--border-soft);
   padding: 6px 9px;
   border-radius: 7px;
@@ -698,7 +827,7 @@ input {
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-  background: var(--white);
+  background: var(--bg-elevated);
 }
 
 .perm-row {
@@ -734,6 +863,7 @@ input {
   font-family: var(--font-mono);
   font-size: 12.5px;
   font-weight: 600;
+  color: #ffffff;
 }
 
 .perm-desc {
@@ -745,7 +875,7 @@ input {
   display: inline-flex;
   padding: 3px;
   border-radius: 9px;
-  background: #f4f4f6;
+  background: rgba(0, 0, 0, 0.35);
   border: 1px solid var(--border);
   gap: 2px;
 }
@@ -761,12 +891,12 @@ input {
   cursor: pointer;
 }
 
-.seg-btn.is-allow { background: var(--white); color: var(--pass); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
-.seg-btn.is-ask { background: var(--white); color: var(--warn); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
-.seg-btn.is-block { background: var(--white); color: var(--fail); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+.seg-btn.is-allow { background: var(--pass-bg); color: var(--pass); }
+.seg-btn.is-ask { background: var(--warn-bg); color: var(--warn); }
+.seg-btn.is-block { background: var(--fail-bg); color: var(--fail); }
 
 .export-bar {
-  margin-top: 12px;
+  margin-top: 10px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -780,15 +910,15 @@ input {
   color: var(--ink-3);
 }
 
-/* Reusable Badge Strip inside Window */
+/* Reusable Badge Strip */
 .badge-strip {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 14px;
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fafafa;
+  background: var(--bg-elevated);
   align-items: center;
 }
 
@@ -796,7 +926,8 @@ input {
   margin: 0;
   padding: 12px 14px;
   border-radius: 10px;
-  background: #111115;
+  background: #07070a;
+  border: 1px solid var(--border-soft);
   color: #e4e4eb;
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -805,24 +936,24 @@ input {
 }
 
 .btn-outline {
-  border: 1px solid var(--border);
-  background: var(--white);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--ink);
-  padding: 7px 13px;
+  padding: 6px 12px;
   border-radius: 8px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .btn-outline:hover {
-  background: #f5f5f7;
+  background: rgba(255, 255, 255, 0.11);
 }
 
-.btn-solid-dark {
+.btn-solid-white {
   border: none;
-  background: #141416;
-  color: #ffffff;
+  background: #ffffff;
+  color: #09090c;
   padding: 8px 14px;
   border-radius: 8px;
   font-size: 12.5px;
@@ -830,83 +961,48 @@ input {
   cursor: pointer;
 }
 
-.btn-solid-dark:hover {
-  background: #28282d;
-}
-
 /* =========================================================
-   BASEDASH OBSIDIAN AI-NATIVE 3-AGENT RUNTIME BAND
+   3-AGENT RUNTIME CONSOLE SECTION (BASEDASH DARK)
    ========================================================= */
-.basedash-band {
-  background: var(--obsidian);
-  color: #ffffff;
-  padding: 88px 24px 96px;
-  position: relative;
-  overflow: hidden;
+.assistant-section {
+  padding: 40px 24px 96px;
 }
 
-.basedash-band::before {
-  content: "";
-  position: absolute;
-  top: -120px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 680px;
-  height: 360px;
-  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.14), transparent 70%);
-  pointer-events: none;
-}
-
-.basedash-inner {
-  max-width: 1080px;
+.assistant-inner {
+  max-width: 1120px;
   margin: 0 auto;
-  position: relative;
-  z-index: 1;
 }
 
-.basedash-hero {
+.assistant-head {
   text-align: center;
   max-width: 680px;
-  margin: 0 auto 44px;
+  margin: 0 auto 36px;
 }
 
-.basedash-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 8px;
-  background: rgba(139, 92, 246, 0.14);
-  border: 1px solid rgba(167, 139, 250, 0.28);
-  box-shadow: 0 0 28px var(--basedash-glow);
-  color: #e9e4ff;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  margin-bottom: 22px;
-}
-
-.basedash-title {
-  margin: 0 0 14px;
+.assistant-title {
+  margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: clamp(32px, 4.4vw, 48px);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(28px, 3.8vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
   color: #ffffff;
 }
 
-.basedash-sub {
+.assistant-sub {
   margin: 0;
   font-size: 15px;
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--ink-2);
 }
 
 .basedash-console {
-  background: var(--obsidian-surface);
-  border: 1px solid var(--obsidian-border);
-  border-radius: 18px;
+  background: rgba(16, 16, 22, 0.88);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
   padding: 22px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 #assistant-status {
@@ -914,15 +1010,15 @@ input {
   padding: 10px 14px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--obsidian-border);
+  border: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink-2);
 }
 
 #agent-app {
   background: #ffffff;
-  color: var(--ink);
+  color: #111113;
   border-radius: 12px;
   padding: 16px;
 }
@@ -936,19 +1032,19 @@ input {
 
 /* Confirmation Modal */
 dialog.tg-dialog {
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: 16px;
   padding: 0;
   max-width: 460px;
   width: calc(100% - 32px);
-  background: var(--white);
+  background: #14141c;
   color: var(--ink);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
 }
 
 dialog.tg-dialog::backdrop {
-  background: rgba(8, 8, 10, 0.55);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
 }
 
 .tg-dialog-body {
@@ -959,6 +1055,7 @@ dialog.tg-dialog::backdrop {
   margin: 0 0 8px;
   font-size: 17px;
   font-weight: 600;
+  color: #ffffff;
 }
 
 .tg-dialog-copy {
@@ -970,13 +1067,14 @@ dialog.tg-dialog::backdrop {
 .tg-dialog-details {
   font-family: var(--font-mono);
   font-size: 11.5px;
-  background: #fafafa;
+  background: rgba(0, 0, 0, 0.35);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 11px 12px;
   margin-bottom: 18px;
   display: grid;
   gap: 4px;
+  color: #d4d4e0;
 }
 
 .tg-dialog-actions {
@@ -987,15 +1085,14 @@ dialog.tg-dialog::backdrop {
 
 /* Footer */
 .site-footer {
-  background: var(--obsidian);
-  border-top: 1px solid var(--obsidian-border);
-  color: rgba(255, 255, 255, 0.5);
+  border-top: 1px solid var(--border-soft);
+  color: var(--ink-3);
   padding: 24px;
   font-size: 12.5px;
 }
 
 .site-footer-inner {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -1008,7 +1105,7 @@ dialog.tg-dialog::backdrop {
 }
 
 @media (max-width: 960px) {
-  .app-window {
+  .app-body-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1029,15 +1126,12 @@ dialog.tg-dialog::backdrop {
     display: none;
   }
 
-  .skiff-sheet {
-    padding: 40px 18px 24px;
-  }
-
   .safety-cards {
     grid-template-columns: 1fr;
   }
 
-  .peek-window {
+  .peek-window,
+  .macbook-base {
     display: none;
   }
 }

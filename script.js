@@ -1066,3 +1066,96 @@ class TrustGateWorkbench {
 export class App {
   static page = new TrustGateWorkbench();
 }
+
+// Cinematic 60fps dark architectural light & perspective grid canvas animation
+(function startAmbientBackground() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  const init = () => {
+    const canvas = document.getElementById("ambient-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = 0;
+    let height = 0;
+    let t = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawFrame = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      // Deep void base
+      ctx.fillStyle = "#050507";
+      ctx.fillRect(0, 0, width, height);
+
+      // Drifting volumetric ambient light orbs (Basedash violet + Skiff coral)
+      const cx1 = width * (0.5 + Math.sin(t * 0.35) * 0.14);
+      const cy1 = height * (0.14 + Math.cos(t * 0.25) * 0.05);
+      const g1 = ctx.createRadialGradient(cx1, cy1, 0, cx1, cy1, Math.max(width, height) * 0.48);
+      g1.addColorStop(0, "rgba(139, 92, 246, 0.20)");
+      g1.addColorStop(0.5, "rgba(139, 92, 246, 0.06)");
+      g1.addColorStop(1, "rgba(5, 5, 7, 0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, width, height);
+
+      const cx2 = width * (0.25 + Math.cos(t * 0.28) * 0.12);
+      const cy2 = height * (0.48 + Math.sin(t * 0.22) * 0.08);
+      const g2 = ctx.createRadialGradient(cx2, cy2, 0, cx2, cy2, Math.max(width, height) * 0.38);
+      g2.addColorStop(0, "rgba(240, 93, 62, 0.13)");
+      g2.addColorStop(0.55, "rgba(240, 93, 62, 0.03)");
+      g2.addColorStop(1, "rgba(5, 5, 7, 0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, width, height);
+
+      // Subtle architectural drafting grid (Skiff heritage) with smooth vertical drift
+      const spacing = 44;
+      const offsetY = (t * 9) % spacing;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.032)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x <= width; x += spacing) {
+        ctx.moveTo(x + 0.5, 0);
+        ctx.lineTo(x + 0.5, height);
+      }
+      for (let y = offsetY; y <= height; y += spacing) {
+        ctx.moveTo(0, y + 0.5);
+        ctx.lineTo(width, y + 0.5);
+      }
+      ctx.stroke();
+
+      // Slow luminous diagonal light sweep
+      const sweepX = ((t * 55) % (width + 600)) - 300;
+      const sweep = ctx.createLinearGradient(sweepX - 180, 0, sweepX + 180, height * 0.65);
+      sweep.addColorStop(0, "rgba(255, 255, 255, 0)");
+      sweep.addColorStop(0.5, "rgba(255, 255, 255, 0.025)");
+      sweep.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = sweep;
+      ctx.fillRect(0, 0, width, height);
+
+      if (!reducedMotion) {
+        t += 0.012;
+        window.requestAnimationFrame(drawFrame);
+      }
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+    drawFrame();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
