@@ -18,37 +18,38 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <header class="basedash-topbar">
+    <a class="basedash-brand" href="#top" aria-label="TrustGate Home">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="4" height="4" rx="1" fill="#ffffff" />
+        <rect x="8" y="1" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
+        <rect x="15" y="1" width="4" height="4" rx="1" fill="#ffffff" />
+        <rect x="1" y="8" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
+        <rect x="8" y="8" width="4" height="4" rx="1" fill="#ffffff" />
+        <rect x="15" y="8" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
+        <rect x="1" y="15" width="4" height="4" rx="1" fill="#ffffff" />
+        <rect x="8" y="15" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
+        <rect x="15" y="15" width="4" height="4" rx="1" fill="#ffffff" />
+      </svg>
+      <span>TrustGate</span>
+    </a>
+
+    <div class="basedash-top-actions">
+      <a href="#safety-label">Safety Label</a>
+      <a href="#conformance-ledger">Conformance</a>
+      <a href="#permission-gate">Permissions</a>
+      <a href="#embed-badge">Badge</a>
+      <a href="#assistant">3-Agent AI</a>
+      <a class="basedash-white-btn" href="#inspector-stage">Launch Auditor</a>
+    </div>
+  </header>
+
   <!-- =========================================================
-       SECTION 1: BASEDASH PURE MATTE-BLACK HERO
+       SECTION 1: BASEDASH MONOCHROME GLASSMORPHIC HERO
        ========================================================= -->
   <section id="top" class="basedash-hero-section" aria-labelledby="hero-heading">
-    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-
-    <header class="basedash-topbar">
-      <a class="basedash-logo" href="#top">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="4" height="4" rx="1" fill="#ffffff" />
-          <rect x="8" y="1" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
-          <rect x="15" y="1" width="4" height="4" rx="1" fill="#ffffff" />
-          <rect x="1" y="8" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
-          <rect x="8" y="8" width="4" height="4" rx="1" fill="#ffffff" />
-          <rect x="15" y="8" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
-          <rect x="1" y="15" width="4" height="4" rx="1" fill="#ffffff" />
-          <rect x="8" y="15" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
-          <rect x="15" y="15" width="4" height="4" rx="1" fill="#ffffff" />
-        </svg>
-        <span>TrustGate</span>
-      </a>
-
-      <div class="basedash-top-actions">
-        <a href="#safety-label">Safety Label</a>
-        <a href="#conformance-ledger">Conformance</a>
-        <a href="#permission-gate">Permissions</a>
-        <a href="#embed-badge">Badge</a>
-        <a href="#assistant">3-Agent AI</a>
-        <a class="basedash-white-btn" href="#inspector-stage">Launch Auditor</a>
-      </div>
-    </header>
 
     <div class="basedash-center">
       <div class="basedash-prompt-pill">
