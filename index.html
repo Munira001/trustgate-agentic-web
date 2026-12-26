@@ -186,9 +186,13 @@
 
           <div class="app-window">
             <div class="app-chrome">
-              <div class="traffic-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="chrome-url">trustgate-agentic-web.vercel.app · Browser-Native Inspector</div>
-              <span class="chrome-pill">MVP 0.3</span>
+              <div class="traffic-dots" aria-label="Window controls">
+                <button type="button" class="dot-btn" id="win-reset-btn" title="Reset to live self-audit" aria-label="Reset to live self-audit"></button>
+                <button type="button" class="dot-btn" id="win-ai-btn" title="Jump to 3-Agent AI runtime" aria-label="Jump to 3-Agent AI runtime"></button>
+                <button type="button" class="dot-btn" id="win-expand-btn" title="Toggle full-width inspector" aria-label="Toggle full-width inspector"></button>
+              </div>
+              <div id="chrome-live-url" class="chrome-url">https://trustgate-agentic-web.vercel.app/</div>
+              <span id="chrome-live-pill" class="chrome-pill">100/100</span>
             </div>
             <div class="app-body">
             <aside class="app-sidebar" aria-label="Workbench views">
@@ -342,29 +346,34 @@
           </div>
         </div>
 
-        <!-- Right: Sleek Mobile Safety Card Mockup (Skiff Companion Preview) -->
-        <aside class="phone-frame" aria-label="Mobile TrustGate Summary Preview">
+        <!-- Right: Live Interactive Mobile Inspector (Real Data-Bound Companion) -->
+        <aside class="phone-frame" aria-label="Live Mobile TrustGate Inspector">
           <div class="phone-screen">
             <div class="phone-notch" aria-hidden="true"></div>
             <div class="phone-header">
-              <span>TrustGate Mobile</span>
-              <span class="badge badge-pass">Live</span>
+              <span id="mobile-brand">TrustGate</span>
+              <span id="mobile-status-badge" class="badge badge-pass">Live</span>
             </div>
             <div class="phone-metric">
-              <span>Browser Privacy</span>
-              <strong>Direct BYOK</strong>
+              <span>Live Conformance · Security</span>
+              <strong id="mobile-scores">100/100 · 100/100</strong>
             </div>
             <div class="phone-metric">
-              <span>Cross-Site Peers</span>
-              <strong>Closed Policy</strong>
+              <span>Detected Risks</span>
+              <strong id="mobile-risks">0 risks</strong>
             </div>
             <div class="phone-metric">
-              <span>Irreversible Actions</span>
-              <strong>Dialog Gated</strong>
+              <span>Peer Policy · BYOK</span>
+              <strong id="mobile-policy">Closed · Direct BYOK</strong>
             </div>
             <div class="phone-metric">
-              <span>Community Widget</span>
-              <strong>trustgate-badge.js</strong>
+              <span>Gated Tools</span>
+              <strong id="mobile-tools">5 tools</strong>
+            </div>
+            <div class="phone-actions">
+              <button type="button" id="mobile-self-btn" class="phone-action-btn">Live Self-Check</button>
+              <button type="button" id="mobile-attack-btn" class="phone-action-btn">Test Prompt Injection</button>
+              <button type="button" id="mobile-export-btn" class="phone-action-btn is-primary">Export SHA-256 Report</button>
             </div>
           </div>
         </aside>

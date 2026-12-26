@@ -938,6 +938,32 @@ class TrustGateWorkbench {
       verdictBadge.textContent = audit.stage1Ready ? "Stage-1 Ready" : "Action Required";
     }
 
+    // Live reactive macOS chrome & real data-bound iPhone companion sync
+    const chromeUrl = document.querySelector("#chrome-live-url");
+    const chromePill = document.querySelector("#chrome-live-pill");
+    const mobileBrand = document.querySelector("#mobile-brand");
+    const mobileStatus = document.querySelector("#mobile-status-badge");
+    const mobileScores = document.querySelector("#mobile-scores");
+    const mobileRisks = document.querySelector("#mobile-risks");
+    const mobilePolicy = document.querySelector("#mobile-policy");
+    const mobileTools = document.querySelector("#mobile-tools");
+
+    if (chromeUrl) chromeUrl.textContent = audit.targetUrl;
+    if (chromePill) chromePill.textContent = `${audit.conformanceScore}/100`;
+    if (mobileBrand) mobileBrand.textContent = audit.brand.split("—")[0].trim();
+    if (mobileStatus) {
+      mobileStatus.className = "badge " + (audit.findings.length === 0 ? "badge-pass" : "badge-fail");
+      mobileStatus.textContent = audit.findings.length === 0 ? "Safe" : `${audit.findings.length} Risk`;
+    }
+    if (mobileScores) mobileScores.textContent = `${audit.conformanceScore}/100 · ${audit.securityScore}/100`;
+    if (mobileRisks) mobileRisks.textContent = `${audit.findings.length} ${audit.findings.length === 1 ? "risk" : "risks"}`;
+    if (mobilePolicy) {
+      const peerCard = audit.safetyLabel[1];
+      const keyCard = audit.safetyLabel[3];
+      mobilePolicy.textContent = `${peerCard ? peerCard.verdict : "Checked"} · ${keyCard ? keyCard.verdict : "BYOK"}`;
+    }
+    if (mobileTools) mobileTools.textContent = `${audit.tools.length} gated ${audit.tools.length === 1 ? "tool" : "tools"}`;
+
     // Render 4 Human-First Safety & Privacy Label cards
     const safetyGrid = document.querySelector("#safety-cards-grid");
     if (safetyGrid) {
@@ -1223,6 +1249,22 @@ export class App {
         link.classList.add("is-active");
       });
     });
+
+    // Live working macOS window chrome & iPhone companion actions
+    const winReset = document.getElementById("win-reset-btn");
+    const winAi = document.getElementById("win-ai-btn");
+    const winExpand = document.getElementById("win-expand-btn");
+    const showcaseGrid = document.querySelector(".skiff-showcase-grid");
+    const mobileSelf = document.getElementById("mobile-self-btn");
+    const mobileAttack = document.getElementById("mobile-attack-btn");
+    const mobileExport = document.getElementById("mobile-export-btn");
+
+    if (winReset) winReset.addEventListener("click", () => document.getElementById("preset-self")?.click());
+    if (winAi) winAi.addEventListener("click", () => document.getElementById("assistant")?.scrollIntoView({ behavior: "smooth" }));
+    if (winExpand && showcaseGrid) winExpand.addEventListener("click", () => showcaseGrid.classList.toggle("is-expanded"));
+    if (mobileSelf) mobileSelf.addEventListener("click", () => document.getElementById("preset-self")?.click());
+    if (mobileAttack) mobileAttack.addEventListener("click", () => document.getElementById("preset-attack")?.click());
+    if (mobileExport) mobileExport.addEventListener("click", () => document.getElementById("export-report-btn")?.click());
   };
 
   if (document.readyState === "loading") {

@@ -532,12 +532,28 @@ a {
   gap: 7px;
 }
 
-.traffic-dots span {
-  width: 10px;
-  height: 10px;
+.traffic-dots .dot-btn {
+  width: 11px;
+  height: 11px;
+  padding: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.traffic-dots .dot-btn:hover {
+  background: var(--white);
+  transform: scale(1.12);
+}
+
+.skiff-showcase-grid.is-expanded {
+  grid-template-columns: 1fr;
+}
+
+.skiff-showcase-grid.is-expanded .phone-frame {
+  display: none;
 }
 
 .chrome-url {
@@ -1182,6 +1198,40 @@ a {
   font-size: 16px;
   font-weight: 500;
   color: var(--white);
+}
+
+.phone-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.phone-action-btn {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--glass-border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--silver);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.phone-action-btn:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+  color: var(--white);
+}
+
+.phone-action-btn.is-primary {
+  background: var(--white);
+  border-color: var(--white);
+  color: #050506;
+  font-weight: 600;
 }
 
 /* Section Focus Highlight Animation */
