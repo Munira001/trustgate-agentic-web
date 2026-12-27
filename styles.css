@@ -388,12 +388,258 @@ a {
   color: var(--muted);
 }
 
-/* Skiff Stacked MacBook Workspace + Levitating Companion iPhone Titanium Frame */
-.skiff-showcase-grid {
+/* =========================================================
+   TRUE SKIFF 4-CARD ROTATING INTERACTIVE DECK (FRAME 4 -> FRAME 5)
+   ========================================================= */
+.skiff-rotating-deck {
+  position: relative;
+  max-width: 1060px;
+  margin: 0 auto;
+  height: 760px;
+}
+
+.deck-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 590px;
+  border-radius: 20px;
+  background: rgba(11, 11, 14, 0.9);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 28px 80px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform-origin: top center;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, border-color 0.25s ease, box-shadow 0.4s ease;
+}
+
+/* Slot 0 = furthest back, Slot 3 = front active workspace */
+.deck-card[data-slot="0"] {
+  transform: translateY(0px) scale(0.88);
+  z-index: 1;
+  opacity: 0.72;
+}
+
+.deck-card[data-slot="1"] {
+  transform: translateY(56px) scale(0.92);
+  z-index: 2;
+  opacity: 0.84;
+}
+
+.deck-card[data-slot="2"] {
+  transform: translateY(112px) scale(0.96);
+  z-index: 3;
+  opacity: 0.94;
+}
+
+.deck-card[data-slot="3"] {
+  transform: translateY(168px) scale(1);
+  z-index: 4;
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 38px 100px rgba(0, 0, 0, 0.88);
+}
+
+/* Hovering any back card lifts it smoothly just like Skiff */
+.deck-card[data-slot="0"]:hover {
+  transform: translateY(-10px) scale(0.89);
+  opacity: 0.95;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.deck-card[data-slot="1"]:hover {
+  transform: translateY(46px) scale(0.93);
+  opacity: 0.98;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.deck-card[data-slot="2"]:hover {
+  transform: translateY(102px) scale(0.97);
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.deck-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--glass-border);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.deck-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.deck-card-title strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.deck-app-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.deck-app-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deck-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.deck-meta-text {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.deck-pill-btn {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--white);
+  color: #050506;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.deck-card-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 268px;
-  gap: 26px;
-  align-items: start;
+  grid-template-columns: 220px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.deck-card-body-single {
+  display: block;
+  padding: 22px 26px;
+  overflow-y: auto;
+}
+
+.deck-main-pane {
+  padding: 18px 24px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sidebar-scores {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.sidebar-scores .score-box {
+  min-width: 0;
+  padding: 8px 10px;
+}
+
+.sidebar-scores .score-box strong {
+  font-size: 14px;
+}
+
+button.sidebar-link {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Skiff Editorial 3-Column Trust Strip (Frame 7 & Frame 8) */
+.skiff-pillars {
+  max-width: 1060px;
+  margin: 48px auto 0;
+  padding-top: 40px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.skiff-pillars-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+
+.inline-app-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.78em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.inline-app-chip:hover {
+  background: var(--white);
+  color: #050506;
+  transform: translateY(-1px);
+}
+
+.skiff-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.skiff-pillars-grid h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.skiff-pillars-grid p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 /* Interactive Skiff 4-Layer Stacked Glass Deck ("dancing" hover & click spring) */
@@ -1393,7 +1639,8 @@ dialog.tg-dialog::backdrop {
 }
 
 @media (max-width: 900px) {
-  .app-body,
+  .deck-card-body,
+  .skiff-pillars-grid,
   .split-rows,
   .safety-cards,
   .badge-strip {

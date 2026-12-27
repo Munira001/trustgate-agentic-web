@@ -127,256 +127,180 @@
        ========================================================= -->
   <main id="inspector-stage" class="skiff-stage">
 
-    <!-- Skiff Crisp White Rounded Sheet + Stacked App Windows + Mobile Mockup -->
+    <!-- Skiff Frosted-Glass Master Sheet: True 4-Card Rotating Interactive Deck -->
     <div class="skiff-sheet">
       <div class="skiff-intro">
         <h2 class="skiff-title">
-          Privacy-first <span class="accent">safety label</span> &amp;<br />permission workspace.
+          Privacy-first safety label &amp;<br />permission workspace.
         </h2>
         <p class="skiff-sub">
-          Every manifest, conformance check, prompt-injection scan, and tool permission control
-          runs live in your browser with zero server-side tracking.
+          Click any stacked window to rotate it to the front — every manifest check, prompt-injection
+          scan, permission gate, and badge preview runs live in your browser.
         </p>
       </div>
 
-      <div class="skiff-showcase-grid">
-        <!-- Left: Skiff Signature Interactive Stacked Layered App Windows -->
-        <div class="skiff-deck" data-active-layer="main">
-          <button type="button" class="peek-window layer-3" data-deck-target="embed-badge" aria-label="Jump to TrustGate Badge">
-            <span class="peek-left">
-              <span class="peek-icon">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
-              </span>
-              <strong>TrustGate Badge</strong>
-              <span class="peek-sub">trustgate-badge.js</span>
-            </span>
-            <span class="peek-right">
-              <span class="peek-meta">Self-verifying widget</span>
-              <span class="peek-pill">Embed</span>
-            </span>
-          </button>
+      <!-- True Skiff 4-Card Rotating Interactive Deck (click any back card to rotate it to front) -->
+      <div id="skiff-rotating-deck" class="skiff-rotating-deck" aria-label="Interactive TrustGate workspace stack">
 
-          <button type="button" class="peek-window layer-2" data-deck-target="permission-gate" aria-label="Jump to Permission Gate">
-            <span class="peek-left">
-              <span class="peek-icon">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+        <!-- CARD 0: SAFETY LABEL (Starts at Front - slot 3) -->
+        <article class="deck-card" data-deck-card="0" data-slot="3" id="safety-label">
+          <div class="deck-card-header" data-deck-trigger="0">
+            <div class="deck-card-title">
+              <span class="deck-app-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#050506" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
               </span>
-              <strong>Permission Gate</strong>
-              <span class="peek-sub">Allow · Ask · Block</span>
-            </span>
-            <span class="peek-right">
-              <span class="peek-meta">Per-tool visitor consent</span>
-              <span class="peek-pill">Controls</span>
-            </span>
-          </button>
-
-          <button type="button" class="peek-window layer-1" data-deck-target="conformance-ledger" aria-label="Jump to Conformance Ledger">
-            <span class="peek-left">
-              <span class="peek-icon">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
-              </span>
-              <strong>Stage-1 Conformance</strong>
-              <span class="peek-sub">MVP Profile 0.3</span>
-            </span>
-            <span class="peek-right">
-              <span class="peek-meta">Manifest · CORS · Network</span>
-              <span class="peek-pill">Audit</span>
-            </span>
-          </button>
-
-          <div class="app-window">
-            <div class="app-chrome">
-              <div class="traffic-dots" aria-label="Window controls">
-                <button type="button" class="dot-btn" id="win-reset-btn" title="Reset to live self-audit" aria-label="Reset to live self-audit"></button>
-                <button type="button" class="dot-btn" id="win-ai-btn" title="Jump to 3-Agent AI runtime" aria-label="Jump to 3-Agent AI runtime"></button>
-                <button type="button" class="dot-btn" id="win-expand-btn" title="Toggle full-width inspector" aria-label="Toggle full-width inspector"></button>
-              </div>
-              <div id="chrome-live-url" class="chrome-url">https://trustgate-agentic-web.vercel.app/</div>
-              <span id="chrome-live-pill" class="chrome-pill">100/100</span>
+              <strong>Safety Label</strong>
+              <span class="deck-app-sub" id="chrome-live-url">https://trustgate-agentic-web.vercel.app/</span>
             </div>
-            <div class="app-body">
-            <aside class="app-sidebar" aria-label="Workbench views">
-              <div class="sidebar-brand">
-                <span class="sidebar-logo-tile" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#050506" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" />
-                  </svg>
-                </span>
-                <div class="sidebar-brand-text">
-                  <strong>TrustGate</strong>
-                  <span>MVP 0.3 Inspector</span>
-                </div>
-              </div>
+            <div class="deck-card-actions">
+              <span id="audited-verdict-badge" class="badge badge-pass">Stage-1 Ready</span>
+              <span id="chrome-live-pill" class="deck-pill-btn">100/100</span>
+            </div>
+          </div>
 
+          <div class="deck-card-body">
+            <aside class="app-sidebar" aria-label="Workspace navigation">
               <button id="export-report-btn" type="button" class="sidebar-action">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>
                 Export Trust Report
               </button>
-
-              <div>
-                <div class="sidebar-group-label">Workspace</div>
-                <div class="sidebar-nav">
-                  <a class="sidebar-link is-active" href="#safety-label">
-                    <span class="sidebar-link-left">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-                      Safety Label
-                    </span>
-                    <span class="sidebar-count">4</span>
-                  </a>
-                  <a class="sidebar-link" href="#conformance-ledger">
-                    <span class="sidebar-link-left">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
-                      Conformance
-                    </span>
-                    <span class="sidebar-count">6</span>
-                  </a>
-                  <a class="sidebar-link" href="#conformance-ledger">
-                    <span class="sidebar-link-left">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><line x1="12" x2="12" y1="9" y2="13" /><line x1="12" x2="12.01" y1="17" y2="17" /></svg>
-                      Risks
-                    </span>
-                    <span id="findings-count" class="badge badge-pass">0 risks</span>
-                  </a>
-                  <a class="sidebar-link" href="#permission-gate">
-                    <span class="sidebar-link-left">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="21" y2="21" /><line x1="4" x2="20" y1="14" y2="14" /><line x1="4" x2="20" y1="7" y2="7" /><circle cx="9" cy="7" r="2" /><circle cx="15" cy="14" r="2" /><circle cx="11" cy="21" r="2" /></svg>
-                      Permissions
-                    </span>
-                    <span class="sidebar-count">Gate</span>
-                  </a>
-                  <a class="sidebar-link" href="#embed-badge">
-                    <span class="sidebar-link-left">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
-                      Embed Badge
-                    </span>
-                    <span class="sidebar-count">JS</span>
-                  </a>
-                  <a class="sidebar-link" href="#assistant">
-                    <span class="sidebar-link-left">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
-                      3-Agent AI
-                    </span>
-                    <span class="sidebar-count">Live</span>
-                  </a>
-                </div>
+              <div class="sidebar-nav">
+                <button type="button" class="sidebar-link is-active" data-deck-jump="0"><span>Safety Label</span><span class="sidebar-count">4</span></button>
+                <button type="button" class="sidebar-link" data-deck-jump="1"><span>Conformance &amp; Risks</span><span id="findings-count" class="badge badge-pass">0 risks</span></button>
+                <button type="button" class="sidebar-link" data-deck-jump="2"><span>Permission Gate</span><span class="sidebar-count">Gate</span></button>
+                <button type="button" class="sidebar-link" data-deck-jump="3"><span>Embed Badge</span><span class="sidebar-count">JS</span></button>
+                <a class="sidebar-link" href="#assistant"><span>3-Agent AI</span><span class="sidebar-count">Live</span></a>
+              </div>
+              <div class="sidebar-scores">
+                <div class="score-box"><span>Conformance</span><strong id="conformance-score">—</strong></div>
+                <div class="score-box"><span>Security</span><strong id="security-score">—</strong></div>
               </div>
             </aside>
 
-            <div class="app-main">
+            <div class="deck-main-pane">
               <div class="app-toolbar">
                 <div class="target-meta">
-                  <div class="target-title-row">
-                    <strong id="audited-brand">TrustGate</strong>
-                    <span id="audited-verdict-badge" class="badge badge-pass">Stage-1 Ready</span>
-                  </div>
+                  <strong id="audited-brand">TrustGate</strong>
                   <span id="audited-url" class="target-url">Loading target…</span>
                 </div>
-
-                <div class="score-strip">
-                  <div class="score-box">
-                    <span>Conformance</span>
-                    <strong id="conformance-score">—</strong>
-                  </div>
-                  <div class="score-box">
-                    <span>Security</span>
-                    <strong id="security-score">—</strong>
-                  </div>
-                </div>
               </div>
+              <div id="safety-cards-grid" class="safety-cards"></div>
+            </div>
+          </div>
+        </article>
 
-              <div class="app-pane">
-                <section id="safety-label" aria-label="Plain-English Safety Label">
-                  <h3 class="pane-section-title">
-                    <span>Plain-English Safety &amp; Privacy Label</span>
-                    <span>Live Manifest Read</span>
-                  </h3>
-                  <div id="safety-cards-grid" class="safety-cards"></div>
-                </section>
+        <!-- CARD 1: CONFORMANCE & PROMPT-INJECTION RISK SCAN (slot 2) -->
+        <article class="deck-card" data-deck-card="1" data-slot="2" id="conformance-ledger">
+          <div class="deck-card-header" data-deck-trigger="1">
+            <div class="deck-card-title">
+              <span class="deck-app-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#050506" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+              </span>
+              <strong>Conformance &amp; Risk Scan</strong>
+              <span class="deck-app-sub">MVP Profile 0.3 · Static &amp; Prompt-Injection Analysis</span>
+            </div>
+            <div class="deck-card-actions">
+              <span class="deck-meta-text">Click to open</span>
+              <span class="deck-pill-btn">Inspect</span>
+            </div>
+          </div>
 
-                <section id="conformance-ledger" class="split-rows" aria-label="Conformance and Security Findings">
-                  <div>
-                    <h3 class="pane-section-title">
-                      <span>Stage-1 Conformance</span>
-                      <span>MVP 0.3</span>
-                    </h3>
-                    <ul id="conformance-list" class="ledger-list"></ul>
-                  </div>
-                  <div>
-                    <h3 class="pane-section-title">
-                      <span>Prompt-Injection &amp; Risk Scan</span>
-                      <span>Static Analysis</span>
-                    </h3>
-                    <div id="findings-list" class="ledger-list"></div>
-                  </div>
-                </section>
+          <div class="deck-card-body deck-card-body-single">
+            <div class="split-rows">
+              <div>
+                <h3 class="pane-section-title"><span>Stage-1 Conformance</span><span>MVP 0.3</span></h3>
+                <ul id="conformance-list" class="ledger-list"></ul>
+              </div>
+              <div>
+                <h3 class="pane-section-title"><span>Prompt-Injection &amp; Risk Scan</span><span>Static Analysis</span></h3>
+                <div id="findings-list" class="ledger-list"></div>
+              </div>
+            </div>
+          </div>
+        </article>
 
-                <section id="permission-gate" aria-label="Per-Tool Permission Gate">
-                  <h3 class="pane-section-title">
-                    <span>Per-Tool Permission Gate</span>
-                    <span>Visitor Consent Policy</span>
-                  </h3>
-                  <div id="permission-list" class="perm-list"></div>
-                  <div class="export-bar">
-                    <span id="export-digest-line" class="export-digest">
-                      Export generates a SHA-256 hashed Trust Report after explicit confirmation.
-                    </span>
-                  </div>
-                </section>
+        <!-- CARD 2: PER-TOOL PERMISSION GATE (slot 1) -->
+        <article class="deck-card" data-deck-card="2" data-slot="1" id="permission-gate">
+          <div class="deck-card-header" data-deck-trigger="2">
+            <div class="deck-card-title">
+              <span class="deck-app-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#050506" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+              </span>
+              <strong>Permission Gate</strong>
+              <span class="deck-app-sub">Per-tool visitor consent · Allow · Ask First · Block</span>
+            </div>
+            <div class="deck-card-actions">
+              <span class="deck-meta-text">SHA-256 Report</span>
+              <span class="deck-pill-btn">Controls</span>
+            </div>
+          </div>
 
-                <section id="embed-badge" aria-label="Reusable TrustGate Badge">
-                  <h3 class="pane-section-title">
-                    <span>Reusable Community Widget (trustgate-badge.js)</span>
-                    <button id="copy-widget-btn" type="button" class="btn-outline">
-                      Copy embed snippet
-                    </button>
-                  </h3>
-                  <div class="badge-strip">
-                    <div>
-                      <div id="badge-live-preview"></div>
-                    </div>
-                    <pre id="widget-code-snippet" class="code-box">&lt;div id="trustgate-badge"&gt;&lt;/div&gt;
+          <div class="deck-card-body deck-card-body-single">
+            <h3 class="pane-section-title"><span>Per-Tool Visitor Consent Policy</span><span>Live Enforcement</span></h3>
+            <div id="permission-list" class="perm-list"></div>
+            <div class="export-bar">
+              <span id="export-digest-line" class="export-digest">
+                Export generates a SHA-256 hashed Trust Report after explicit confirmation.
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3: REUSABLE COMMUNITY WIDGET (slot 0) -->
+        <article class="deck-card" data-deck-card="3" data-slot="0" id="embed-badge">
+          <div class="deck-card-header" data-deck-trigger="3">
+            <div class="deck-card-title">
+              <span class="deck-app-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#050506" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+              </span>
+              <strong>TrustGate Badge</strong>
+              <span class="deck-app-sub">trustgate-badge.js · Zero-dependency verification widget</span>
+            </div>
+            <div class="deck-card-actions">
+              <span class="deck-meta-text">1-line embed</span>
+              <span class="deck-pill-btn">Embed</span>
+            </div>
+          </div>
+
+          <div class="deck-card-body deck-card-body-single">
+            <h3 class="pane-section-title">
+              <span>Reusable Community Widget (trustgate-badge.js)</span>
+              <button id="copy-widget-btn" type="button" class="btn-outline">Copy embed snippet</button>
+            </h3>
+            <div class="badge-strip">
+              <div><div id="badge-live-preview"></div></div>
+              <pre id="widget-code-snippet" class="code-box">&lt;div id="trustgate-badge"&gt;&lt;/div&gt;
 &lt;script src="https://trustgate-agentic-web.vercel.app/trustgate-badge.js"
         data-site="self"
         data-target="#trustgate-badge"&gt;&lt;/script&gt;</pre>
-                  </div>
-                </section>
-              </div>
             </div>
-            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Skiff Editorial 3-Column Trust Strip (exact Skiff rhythm below the stacked deck) -->
+      <div class="skiff-pillars">
+        <div class="skiff-pillars-headline">
+          Essential tools that protect your
+          <button type="button" class="inline-app-chip" data-deck-jump="0">Safety Label</button>
+          <button type="button" class="inline-app-chip" data-deck-jump="1">Conformance</button>
+          <button type="button" class="inline-app-chip" data-deck-jump="2">Permissions</button>
+          <button type="button" class="inline-app-chip" data-deck-jump="3">Badge</button>
+        </div>
+        <div class="skiff-pillars-grid">
+          <div>
+            <h3>Browser-native BYOK</h3>
+            <p>Your LLM API key stays in your browser and goes directly to the provider you choose — never through a TrustGate proxy.</p>
+          </div>
+          <div>
+            <h3>Zero trackers or telemetry</h3>
+            <p>Every manifest fetch, CORS inspection, and prompt-injection scan runs locally on your machine with zero server logging.</p>
+          </div>
+          <div>
+            <h3>Stage-1 verified &amp; open</h3>
+            <p>Passes Open Agentic Web MVP Profile 0.3 conformance checks and exports verifiable SHA-256 Trust Reports on consent.</p>
           </div>
         </div>
-
-        <!-- Right: Live Interactive Mobile Inspector (Real Data-Bound Companion) -->
-        <aside class="phone-frame" aria-label="Live Mobile TrustGate Inspector">
-          <div class="phone-screen">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <div class="phone-header">
-              <span id="mobile-brand">TrustGate</span>
-              <span id="mobile-status-badge" class="badge badge-pass">Live</span>
-            </div>
-            <div class="phone-metric">
-              <span>Live Conformance · Security</span>
-              <strong id="mobile-scores">100/100 · 100/100</strong>
-            </div>
-            <div class="phone-metric">
-              <span>Detected Risks</span>
-              <strong id="mobile-risks">0 risks</strong>
-            </div>
-            <div class="phone-metric">
-              <span>Peer Policy · BYOK</span>
-              <strong id="mobile-policy">Closed · Direct BYOK</strong>
-            </div>
-            <div class="phone-metric">
-              <span>Gated Tools</span>
-              <strong id="mobile-tools">5 tools</strong>
-            </div>
-            <div class="phone-actions">
-              <button type="button" id="mobile-self-btn" class="phone-action-btn">Live Self-Check</button>
-              <button type="button" id="mobile-attack-btn" class="phone-action-btn">Test Prompt Injection</button>
-              <button type="button" id="mobile-export-btn" class="phone-action-btn is-primary">Export SHA-256 Report</button>
-            </div>
-          </div>
-        </aside>
       </div>
     </div>
 

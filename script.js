@@ -1207,64 +1207,77 @@ export class App {
   }
 })();
 
-// Skiff-inspired interactive stacked window spring dance & smooth section focus
+// True Skiff 4-Card Rotating Interactive Deck (click any back card or sidebar tab to rotate it to front)
 (function bindSkiffDeckInteractions() {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   const init = () => {
-    const appWindow = document.querySelector(".app-window");
-    const peekButtons = document.querySelectorAll("[data-deck-target]");
-    const sidebarLinks = document.querySelectorAll(".sidebar-link");
+    const cards = Array.from(document.querySelectorAll(".deck-card[data-deck-card]"));
+    if (!cards.length) return;
 
-    const focusSection = (targetId, triggerBtn) => {
-      const el = document.getElementById(targetId);
-      if (triggerBtn) {
-        triggerBtn.classList.add("is-bouncing");
-        setTimeout(() => triggerBtn.classList.remove("is-bouncing"), 360);
-      }
-      if (appWindow) {
-        appWindow.classList.add("deck-pulse");
-        setTimeout(() => appWindow.classList.remove("deck-pulse"), 360);
-      }
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-        el.classList.remove("section-flash");
-        void el.offsetWidth;
-        el.classList.add("section-flash");
-      }
-      sidebarLinks.forEach((link) => {
-        const href = link.getAttribute("href");
-        link.classList.toggle("is-active", href === `#${targetId}`);
+    // Order array holds card indices from furthest back (slot 0) to front active (slot 3)
+    let order = [3, 2, 1, 0];
+
+    const applyOrder = () => {
+      order.forEach((cardIdx, slotIdx) => {
+        const card = cards[cardIdx];
+        if (card) card.setAttribute("data-slot", String(slotIdx));
+      });
+      const frontIdx = order[order.length - 1];
+      document.querySelectorAll("[data-deck-jump]").forEach((btn) => {
+        btn.classList.toggle("is-active", Number(btn.getAttribute("data-deck-jump")) === frontIdx);
       });
     };
 
-    peekButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        focusSection(btn.getAttribute("data-deck-target"), btn);
+    const bringToFront = (cardIdx) => {
+      const pos = order.indexOf(cardIdx);
+      if (pos === -1 || pos === order.length - 1) return;
+      // Rotate deck smoothly so clicked card glides to front (slot 3) and previous front shifts back
+      order = order.filter((idx) => idx !== cardIdx);
+      order.push(cardIdx);
+      applyOrder();
+    };
+
+    cards.forEach((card) => {
+      const idx = Number(card.getAttribute("data-deck-card"));
+      const header = card.querySelector("[data-deck-trigger]");
+      if (header) {
+        header.addEventListener("click", () => bringToFront(idx));
+      }
+      card.addEventListener("click", () => {
+        if (Number(card.getAttribute("data-slot")) !== 3) {
+          bringToFront(idx);
+        }
       });
     });
 
-    sidebarLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        sidebarLinks.forEach((item) => item.classList.remove("is-active"));
-        link.classList.add("is-active");
+    document.querySelectorAll("[data-deck-jump]").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const idx = Number(btn.getAttribute("data-deck-jump"));
+        bringToFront(idx);
+        document.getElementById("skiff-rotating-deck")?.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     });
 
-    // Live working macOS window chrome & iPhone companion actions
-    const winReset = document.getElementById("win-reset-btn");
-    const winAi = document.getElementById("win-ai-btn");
-    const winExpand = document.getElementById("win-expand-btn");
-    const showcaseGrid = document.querySelector(".skiff-showcase-grid");
-    const mobileSelf = document.getElementById("mobile-self-btn");
-    const mobileAttack = document.getElementById("mobile-attack-btn");
-    const mobileExport = document.getElementById("mobile-export-btn");
+    // Also let top navbar anchor links rotate the matching deck card to the front
+    const navMap = {
+      "#safety-label": 0,
+      "#conformance-ledger": 1,
+      "#permission-gate": 2,
+      "#embed-badge": 3,
+    };
+    document.querySelectorAll(".basedash-top-actions a[href^='#']").forEach((link) => {
+      const href = link.getAttribute("href");
+      if (href && Object.prototype.hasOwnProperty.call(navMap, href)) {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          bringToFront(navMap[href]);
+          document.getElementById("skiff-rotating-deck")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+    });
 
-    if (winReset) winReset.addEventListener("click", () => document.getElementById("preset-self")?.click());
-    if (winAi) winAi.addEventListener("click", () => document.getElementById("assistant")?.scrollIntoView({ behavior: "smooth" }));
-    if (winExpand && showcaseGrid) winExpand.addEventListener("click", () => showcaseGrid.classList.toggle("is-expanded"));
-    if (mobileSelf) mobileSelf.addEventListener("click", () => document.getElementById("preset-self")?.click());
-    if (mobileAttack) mobileAttack.addEventListener("click", () => document.getElementById("preset-attack")?.click());
-    if (mobileExport) mobileExport.addEventListener("click", () => document.getElementById("export-report-btn")?.click());
+    applyOrder();
   };
 
   if (document.readyState === "loading") {
