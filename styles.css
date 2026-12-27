@@ -747,6 +747,161 @@ body {
 #assistant-status { margin: 0 0 14px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .assistant-panels { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; margin-top: 12px; }
 
+/* Basedash Pure-Black Monochrome Override for Embedded Cognizant Runtime (.ns-*) */
+#assistant {
+  --ns-bg: #0b0b0f;
+  --ns-fg: #ffffff;
+  --ns-panelbg: #111116;
+  --ns-msgbg: #16161d;
+  --ns-border: rgba(255, 255, 255, 0.11);
+  --ns-muted: #a1a1aa;
+  --ns-primary: #ffffff;
+  --ns-accent: rgba(255, 255, 255, 0.22);
+  --ns-user-bg: #ffffff;
+  --ns-user-fg: #050507;
+  --ns-font: var(--font-sans);
+}
+
+#assistant .ns-composed-app { color: #ffffff !important; font-family: var(--font-sans) !important; }
+#assistant .ns-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  padding: 0 0 12px !important;
+  color: #ffffff !important;
+}
+#assistant .ns-title { color: #ffffff !important; font-family: var(--font-display) !important; font-weight: 500 !important; font-size: 16px !important; letter-spacing: -0.02em !important; }
+#assistant .ns-llmbadge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  font-weight: 500 !important;
+  font-size: 11.5px !important;
+}
+#assistant .ns-devtoggle {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #d4d4d8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+#assistant .ns-devtoggle:hover,
+#assistant .ns-devtoggle.on {
+  background: #ffffff !important;
+  color: #050507 !important;
+  border-color: #ffffff !important;
+}
+#assistant .ns-chat,
+#assistant .ns-agents,
+#assistant .ns-graph,
+#assistant .ns-log {
+  background: #0e0e13 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 14px !important;
+  color: #ffffff !important;
+}
+#assistant .ns-agents h3,
+#assistant .ns-graph h3,
+#assistant .ns-log h3 { color: #71717a !important; font-size: 11px !important; letter-spacing: 0.07em !important; }
+#assistant .ns-anode,
+#assistant .ns-tbox,
+#assistant .ns-row {
+  background: #14141a !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+#assistant .ns-anode:hover { border-color: rgba(255, 255, 255, 0.28) !important; }
+#assistant .ns-aname { color: #ffffff !important; }
+#assistant .ns-arole,
+#assistant .ns-aaddr,
+#assistant .ns-meta { color: #a1a1aa !important; }
+#assistant .ns-adot { background: rgba(255, 255, 255, 0.45) !important; }
+#assistant .ns-msg.bot {
+  background: #15151c !important;
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+}
+#assistant .ns-msg.user {
+  background: #ffffff !important;
+  color: #050507 !important;
+  font-weight: 500 !important;
+}
+#assistant .ns-inputbar {
+  background: #0b0b0f !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+#assistant .ns-inputbar input,
+#assistant .ns-settings-body input,
+#assistant .ns-settings-body select {
+  background: #14141a !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 9px !important;
+}
+#assistant .ns-inputbar input::placeholder,
+#assistant .ns-settings-body input::placeholder { color: #71717a !important; }
+#assistant .ns-inputbar button,
+#assistant .ns-settings-body button,
+#assistant .ns-consent-actions button,
+#assistant .ns-w-btn {
+  background: #ffffff !important;
+  color: #050507 !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  font-weight: 600 !important;
+}
+#assistant .ns-inputbar button:hover,
+#assistant .ns-settings-body button:hover { background: #e4e4e7 !important; }
+#assistant .ns-inputbar button.ghost,
+#assistant .ns-settings-body button.ghost,
+#assistant .ns-consent-actions button.ghost {
+  background: transparent !important;
+  color: #d4d4d8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+#assistant .ns-settings {
+  background: #0c0c10 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #a1a1aa !important;
+}
+#assistant .ns-settings summary,
+#assistant .ns-in-use,
+#assistant .ns-settings-body label { color: #d4d4d8 !important; }
+#assistant .ns-key-help {
+  background: #131319 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  color: #d4d4d8 !important;
+}
+#assistant .ns-key-help > a,
+#assistant .ns-openrouter-key a,
+#assistant .ns-otari-key a { color: #ffffff !important; text-decoration: underline !important; text-underline-offset: 3px !important; }
+#assistant .ns-key-providers a {
+  background: #1a1a22 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 9px !important;
+}
+#assistant .ns-key-providers a:hover {
+  background: #ffffff !important;
+  color: #050507 !important;
+}
+#assistant .ns-key-providers small { color: #a1a1aa !important; }
+#assistant .ns-hint,
+#assistant .ns-hint.warn { color: #a1a1aa !important; font-weight: 500 !important; }
+#assistant .ns-consent {
+  background: #16161d !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+#assistant .ns-consent-sub,
+#assistant .ns-consent-req { color: #a1a1aa !important; }
+#assistant .ns-modal-card {
+  background: #111116 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+#assistant .ns-modal-card pre,
+#assistant .ns-mact { background: #0a0a0d !important; color: #e4e4e7 !important; }
+
 /* 4. Open-Source Verification Band (Pure Monochrome Basedash Palette) */
 .skiff-dark-band {
   max-width: 1100px;
