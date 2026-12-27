@@ -967,7 +967,7 @@ class TrustGateWorkbench {
       const keyCard = audit.safetyLabel[3];
       mobilePolicy.textContent = `${peerCard ? peerCard.verdict : "Checked"} · ${keyCard ? keyCard.verdict : "BYOK"}`;
     }
-    if (mobileTools) mobileTools.textContent = `${audit.tools.length} gated ${audit.tools.length === 1 ? "tool" : "tools"}`;
+    if (mobileTools) mobileTools.textContent = `${audit.discoveredTools.length} gated ${audit.discoveredTools.length === 1 ? "tool" : "tools"}`;
 
     // Render 4 Human-First Safety & Privacy Label cards
     const safetyGrid = document.querySelector("#safety-cards-grid");
