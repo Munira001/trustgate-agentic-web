@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrustGate — The AI-Native Agentic Trust &amp; Permission Platform</title>
+  <title>TrustGate — Open Agentic Trust &amp; Permission Auditor</title>
   <meta
     name="description"
     content="Inspect any Open Agentic Website's manifest and agent network in your browser, scan for prompt-injection and over-privileged tools, control per-tool permissions, and embed a live TrustGate badge."
@@ -12,324 +12,643 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-
-  <header class="basedash-topbar">
-    <a class="basedash-brand" href="#top" aria-label="TrustGate Home">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="1" y="1" width="4" height="4" rx="1" fill="#ffffff" />
-        <rect x="8" y="1" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
-        <rect x="15" y="1" width="4" height="4" rx="1" fill="#ffffff" />
-        <rect x="1" y="8" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
-        <rect x="8" y="8" width="4" height="4" rx="1" fill="#ffffff" />
-        <rect x="15" y="8" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
-        <rect x="1" y="15" width="4" height="4" rx="1" fill="#ffffff" />
-        <rect x="8" y="15" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
-        <rect x="15" y="15" width="4" height="4" rx="1" fill="#ffffff" />
-      </svg>
-      <span>TrustGate</span>
-    </a>
-
-    <div class="basedash-top-actions">
-      <a href="#safety-label">Safety Label</a>
-      <a href="#conformance-ledger">Conformance</a>
-      <a href="#permission-gate">Permissions</a>
-      <a href="#embed-badge">Badge</a>
-      <a href="#assistant">3-Agent AI</a>
-      <a class="basedash-white-btn" href="#inspector-stage">Launch Auditor</a>
-    </div>
-  </header>
-
   <!-- =========================================================
-       SECTION 1: BASEDASH MONOCHROME GLASSMORPHIC HERO
+       TOP SECTION: DARK GLASSMORPHIC BASEDASH NAVBAR & HERO
+       (Preserved intact with live liquid-silver canvas)
        ========================================================= -->
-  <section id="top" class="basedash-hero-section" aria-labelledby="hero-heading">
+  <div class="basedash-top-shell">
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
-    <div class="basedash-center">
-      <div class="basedash-prompt-pill">
-        <span>Audit agent-manifest.json &amp; permission gates</span>
-        <span class="caret" aria-hidden="true"></span>
+    <header class="basedash-topbar">
+      <a class="basedash-brand" href="#top" aria-label="TrustGate Home">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="4" height="4" rx="1" fill="#ffffff" />
+          <rect x="8" y="1" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
+          <rect x="15" y="1" width="4" height="4" rx="1" fill="#ffffff" />
+          <rect x="1" y="8" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
+          <rect x="8" y="8" width="4" height="4" rx="1" fill="#ffffff" />
+          <rect x="15" y="8" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
+          <rect x="1" y="15" width="4" height="4" rx="1" fill="#ffffff" />
+          <rect x="8" y="15" width="4" height="4" rx="1" fill="#ffffff" fill-opacity="0.45" />
+          <rect x="15" y="15" width="4" height="4" rx="1" fill="#ffffff" />
+        </svg>
+        <span>TrustGate</span>
+      </a>
+
+      <div class="basedash-top-actions">
+        <div class="nav-dropdown" data-dropdown>
+          <button type="button" class="nav-link-btn" aria-expanded="false">
+            Workspace
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div class="nav-dropdown-panel nav-dropdown-apps" role="menu">
+            <button type="button" class="dropdown-app-row" data-deck-jump="0" role="menuitem">
+              <span class="app-tile tile-blue" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+              </span>
+              <span class="dropdown-row-text"><strong>Safety Label</strong><span>Plain-English privacy label</span></span>
+            </button>
+            <button type="button" class="dropdown-app-row" data-deck-jump="1" role="menuitem">
+              <span class="app-tile tile-plum" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+              </span>
+              <span class="dropdown-row-text"><strong>Conformance</strong><span>MVP 0.3 &amp; prompt-injection scan</span></span>
+            </button>
+            <button type="button" class="dropdown-app-row" data-deck-jump="2" role="menuitem">
+              <span class="app-tile tile-green" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+              </span>
+              <span class="dropdown-row-text"><strong>Permission Gate</strong><span>Per-tool visitor consent</span></span>
+            </button>
+            <button type="button" class="dropdown-app-row" data-deck-jump="3" role="menuitem">
+              <span class="app-tile tile-coral" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+              </span>
+              <span class="dropdown-row-text"><strong>TrustGate Badge</strong><span>Embeddable trustgate-badge.js</span></span>
+            </button>
+          </div>
+        </div>
+        <a href="#safety-label" data-deck-jump="0">Safety Label</a>
+        <a href="#conformance-ledger" data-deck-jump="1">Conformance</a>
+        <a href="#permission-gate" data-deck-jump="2">Permissions</a>
+        <a href="#assistant">3-Agent AI</a>
+        <a class="basedash-white-btn" href="#inspector-stage">Launch Auditor</a>
       </div>
+    </header>
 
-      <h1 id="hero-heading" class="basedash-headline">
-        The AI-native<br />Agentic Trust &amp; Safety<br />Platform
-      </h1>
+    <section id="top" class="basedash-hero-section" aria-labelledby="hero-heading">
+      <div class="basedash-center">
+        <div class="basedash-prompt-pill">
+          <span>Audit agent-manifest.json &amp; permission gates</span>
+          <span class="caret" aria-hidden="true"></span>
+        </div>
 
-      <p class="basedash-sub">
-        Inspect any Open Agentic Website directly in your browser before sharing your API key —
-        verify MVP Profile 0.3 conformance, catch prompt injections, and lock down every tool.
-      </p>
+        <h1 id="hero-heading" class="basedash-headline">
+          The AI-native<br />Agentic Trust &amp; Safety<br />Platform
+        </h1>
 
-      <form id="audit-form" class="basedash-audit-form" aria-label="Audit an Open Agentic Website">
-        <input
-          id="audit-url-input"
-          class="basedash-audit-input"
-          type="url"
-          placeholder="https://any-open-agentic-site.example/"
-          aria-label="Open Agentic Website URL to inspect"
-          required
-        />
-        <button type="submit" class="basedash-white-btn">Audit Live Site</button>
-      </form>
-
-      <div class="basedash-presets">
-        <button id="preset-self" type="button" class="chip-btn is-active">
-          Live Self-Check
-        </button>
-        <button id="preset-attack" type="button" class="chip-btn">
-          Prompt-Injection Fixture
-        </button>
-      </div>
-      <span id="audit-status-line" class="audit-status-line" role="status">
-        Running initial live self-audit…
-      </span>
-    </div>
-
-    <div class="provider-strip" aria-label="Supported protocols and BYOK providers">
-      <span class="provider-strip-label">Built for Open Agentic Web MVP 0.3 · Works with your chosen provider</span>
-      <div class="provider-logos">
-        <span class="provider-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18" /></svg>
-          Open Agentic Web
-        </span>
-        <span class="provider-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" /><circle cx="12" cy="12" r="3" /></svg>
-          Mozilla Otari
-        </span>
-        <span class="provider-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" /></svg>
-          OpenAI BYOK
-        </span>
-        <span class="provider-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 19L12 5l6 14M8.5 14h7" /></svg>
-          Anthropic
-        </span>
-        <span class="provider-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
-          OpenRouter
-        </span>
-        <span class="provider-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
-          WebMCP
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       SECTION 2 & REST OF PAGE: PURE SKIFF LIGHT ARCHITECTURAL UI
-       ========================================================= -->
-  <main id="inspector-stage" class="skiff-stage">
-
-    <!-- Skiff Frosted-Glass Master Sheet: True 4-Card Rotating Interactive Deck -->
-    <div class="skiff-sheet">
-      <div class="skiff-intro">
-        <h2 class="skiff-title">
-          Privacy-first safety label &amp;<br />permission workspace.
-        </h2>
-        <p class="skiff-sub">
-          Click any stacked window to rotate it to the front — every manifest check, prompt-injection
-          scan, permission gate, and badge preview runs live in your browser.
+        <p class="basedash-sub">
+          Inspect any Open Agentic Website directly in your browser before sharing your API key —
+          verify MVP Profile 0.3 conformance, catch prompt injections, and lock down every tool.
         </p>
+
+        <form id="audit-form" class="basedash-audit-form" aria-label="Audit an Open Agentic Website">
+          <input
+            id="audit-url-input"
+            class="basedash-audit-input"
+            type="url"
+            placeholder="https://any-open-agentic-site.example/"
+            aria-label="Open Agentic Website URL to inspect"
+            required
+          />
+          <button type="submit" class="basedash-white-btn">Audit Live Site</button>
+        </form>
+
+        <div class="basedash-presets">
+          <button id="preset-self" type="button" class="chip-btn is-active">
+            Live Self-Check
+          </button>
+          <button id="preset-attack" type="button" class="chip-btn">
+            Prompt-Injection Fixture
+          </button>
+        </div>
+        <span id="audit-status-line" class="audit-status-line" role="status">
+          Running initial live self-audit…
+        </span>
       </div>
 
-      <!-- True Skiff 4-Card Rotating Interactive Deck (click any back card to rotate it to front) -->
-      <div id="skiff-rotating-deck" class="skiff-rotating-deck" aria-label="Interactive TrustGate workspace stack">
+      <div class="provider-strip" aria-label="Supported protocols and BYOK providers">
+        <span class="provider-strip-label">Built for Open Agentic Web MVP 0.3 · Works with your chosen provider</span>
+        <div class="provider-logos">
+          <span class="provider-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18" /></svg>
+            Open Agentic Web
+          </span>
+          <span class="provider-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" /><circle cx="12" cy="12" r="3" /></svg>
+            Mozilla Otari
+          </span>
+          <span class="provider-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" /></svg>
+            OpenAI BYOK
+          </span>
+          <span class="provider-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 19L12 5l6 14M8.5 14h7" /></svg>
+            Anthropic
+          </span>
+          <span class="provider-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+            OpenRouter
+          </span>
+          <span class="provider-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+            WebMCP
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
 
-        <!-- CARD 0: SAFETY LABEL (Starts at Front - slot 3) -->
-        <article class="deck-card" data-deck-card="0" data-slot="3" id="safety-label">
-          <div class="deck-card-header" data-deck-trigger="0">
-            <div class="deck-card-title">
-              <span class="deck-app-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#050506" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
-              </span>
-              <strong>Safety Label</strong>
-              <span class="deck-app-sub" id="chrome-live-url">https://trustgate-agentic-web.vercel.app/</span>
-            </div>
-            <div class="deck-card-actions">
-              <span id="audited-verdict-badge" class="badge badge-pass">Stage-1 Ready</span>
-              <span id="chrome-live-pill" class="deck-pill-btn">100/100</span>
-            </div>
-          </div>
+  <!-- =========================================================
+       FROM "PRIVACY-FIRST SAFETY LABEL" DOWN:
+       100% AUTHENTIC ORIGINAL SKIFF VIDEO ARCHITECTURE
+       (#F4F4F4 drafting grid + #FFFFFF sheets + rotating deck +
+        editorial pillars + dark open-source band + realistic iPhone +
+        5-tile ecosystem circuit banner + 4-app dock + footer)
+       ========================================================= -->
+  <main id="inspector-stage" class="skiff-original-band">
+    <div class="skiff-container">
 
-          <div class="deck-card-body">
-            <aside class="app-sidebar" aria-label="Workspace navigation">
-              <button id="export-report-btn" type="button" class="sidebar-action">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>
-                Export Trust Report
-              </button>
-              <div class="sidebar-nav">
-                <button type="button" class="sidebar-link is-active" data-deck-jump="0"><span>Safety Label</span><span class="sidebar-count">4</span></button>
-                <button type="button" class="sidebar-link" data-deck-jump="1"><span>Conformance &amp; Risks</span><span id="findings-count" class="badge badge-pass">0 risks</span></button>
-                <button type="button" class="sidebar-link" data-deck-jump="2"><span>Permission Gate</span><span class="sidebar-count">Gate</span></button>
-                <button type="button" class="sidebar-link" data-deck-jump="3"><span>Embed Badge</span><span class="sidebar-count">JS</span></button>
-                <a class="sidebar-link" href="#assistant"><span>3-Agent AI</span><span class="sidebar-count">Live</span></a>
+      <!-- 1. ORIGINAL SKIFF WHITE HERO SHEET + 4-CARD ROTATING DECK (Frames 4-5) -->
+      <section class="skiff-hero-sheet" aria-labelledby="skiff-workspace-heading">
+        <div class="skiff-copy">
+          <h2 id="skiff-workspace-heading" class="skiff-headline">
+            Privacy-first <span class="accent">safety label</span> &amp;<br />
+            <span class="accent">permission</span> workspace.
+          </h2>
+          <p class="skiff-subtitle">
+            Click any stacked window to slide it to the front — every manifest audit, prompt-injection
+            scan, permission gate, and badge preview runs live in your browser.
+          </p>
+        </div>
+
+        <div id="skiff-rotating-deck" class="skiff-deck" aria-label="Interactive TrustGate workspace stack">
+
+          <!-- CARD 3 (Back): TRUSTGATE BADGE -->
+          <article class="deck-card" data-deck-card="3" data-slot="0" id="embed-badge">
+            <div class="deck-bar" data-deck-trigger="3">
+              <div class="deck-bar-left">
+                <span class="app-tile tile-coral" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                </span>
+                <span class="deck-app-meta">
+                  <strong>TrustGate Badge</strong>
+                  <span>trustgate-badge.js</span>
+                </span>
               </div>
-              <div class="sidebar-scores">
-                <div class="score-box"><span>Conformance</span><strong id="conformance-score">—</strong></div>
-                <div class="score-box"><span>Security</span><strong id="security-score">—</strong></div>
+              <div class="deck-bar-mid">
+                <span class="crumb">Community Widget</span>
+                <span class="crumb-sep">›</span>
+                <strong class="crumb-active">Live Embed</strong>
+                <span class="verified-dot" title="Zero-dependency script">✓</span>
               </div>
-            </aside>
-
-            <div class="deck-main-pane">
-              <div class="app-toolbar">
-                <div class="target-meta">
-                  <strong id="audited-brand">TrustGate</strong>
-                  <span id="audited-url" class="target-url">Loading target…</span>
+              <div class="deck-bar-right">
+                <button id="copy-widget-btn" type="button" class="bar-btn-ghost">Copy snippet</button>
+                <span class="bar-btn-black">Embed</span>
+              </div>
+            </div>
+            <div class="deck-body">
+              <aside class="card-sidebar" aria-label="Workspace navigation">
+                <button type="button" class="sidebar-primary-btn" data-trigger-btn="export-report-btn">Export Report</button>
+                <div class="sidebar-group-title">WORKSPACE</div>
+                <div class="sidebar-nav">
+                  <button type="button" class="sidebar-item" data-deck-jump="0"><span>Safety Label</span><span class="sidebar-num">4</span></button>
+                  <button type="button" class="sidebar-item" data-deck-jump="1"><span>Conformance</span><span class="sidebar-num">6</span></button>
+                  <button type="button" class="sidebar-item" data-deck-jump="2"><span>Permissions</span><span class="sidebar-num">Gate</span></button>
+                  <button type="button" class="sidebar-item is-active" data-deck-jump="3"><span>Embed Badge</span><span class="sidebar-num">JS</span></button>
+                  <a class="sidebar-item" href="#assistant"><span>3-Agent AI</span><span class="sidebar-num">Live</span></a>
                 </div>
-              </div>
-              <div id="safety-cards-grid" class="safety-cards"></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD 1: CONFORMANCE & PROMPT-INJECTION RISK SCAN (slot 2) -->
-        <article class="deck-card" data-deck-card="1" data-slot="2" id="conformance-ledger">
-          <div class="deck-card-header" data-deck-trigger="1">
-            <div class="deck-card-title">
-              <span class="deck-app-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#050506" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
-              </span>
-              <strong>Conformance &amp; Risk Scan</strong>
-              <span class="deck-app-sub">MVP Profile 0.3 · Static &amp; Prompt-Injection Analysis</span>
-            </div>
-            <div class="deck-card-actions">
-              <span class="deck-meta-text">Click to open</span>
-              <span class="deck-pill-btn">Inspect</span>
-            </div>
-          </div>
-
-          <div class="deck-card-body deck-card-body-single">
-            <div class="split-rows">
-              <div>
-                <h3 class="pane-section-title"><span>Stage-1 Conformance</span><span>MVP 0.3</span></h3>
-                <ul id="conformance-list" class="ledger-list"></ul>
-              </div>
-              <div>
-                <h3 class="pane-section-title"><span>Prompt-Injection &amp; Risk Scan</span><span>Static Analysis</span></h3>
-                <div id="findings-list" class="ledger-list"></div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD 2: PER-TOOL PERMISSION GATE (slot 1) -->
-        <article class="deck-card" data-deck-card="2" data-slot="1" id="permission-gate">
-          <div class="deck-card-header" data-deck-trigger="2">
-            <div class="deck-card-title">
-              <span class="deck-app-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#050506" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
-              </span>
-              <strong>Permission Gate</strong>
-              <span class="deck-app-sub">Per-tool visitor consent · Allow · Ask First · Block</span>
-            </div>
-            <div class="deck-card-actions">
-              <span class="deck-meta-text">SHA-256 Report</span>
-              <span class="deck-pill-btn">Controls</span>
-            </div>
-          </div>
-
-          <div class="deck-card-body deck-card-body-single">
-            <h3 class="pane-section-title"><span>Per-Tool Visitor Consent Policy</span><span>Live Enforcement</span></h3>
-            <div id="permission-list" class="perm-list"></div>
-            <div class="export-bar">
-              <span id="export-digest-line" class="export-digest">
-                Export generates a SHA-256 hashed Trust Report after explicit confirmation.
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD 3: REUSABLE COMMUNITY WIDGET (slot 0) -->
-        <article class="deck-card" data-deck-card="3" data-slot="0" id="embed-badge">
-          <div class="deck-card-header" data-deck-trigger="3">
-            <div class="deck-card-title">
-              <span class="deck-app-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#050506" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
-              </span>
-              <strong>TrustGate Badge</strong>
-              <span class="deck-app-sub">trustgate-badge.js · Zero-dependency verification widget</span>
-            </div>
-            <div class="deck-card-actions">
-              <span class="deck-meta-text">1-line embed</span>
-              <span class="deck-pill-btn">Embed</span>
-            </div>
-          </div>
-
-          <div class="deck-card-body deck-card-body-single">
-            <h3 class="pane-section-title">
-              <span>Reusable Community Widget (trustgate-badge.js)</span>
-              <button id="copy-widget-btn" type="button" class="btn-outline">Copy embed snippet</button>
-            </h3>
-            <div class="badge-strip">
-              <div><div id="badge-live-preview"></div></div>
-              <pre id="widget-code-snippet" class="code-box">&lt;div id="trustgate-badge"&gt;&lt;/div&gt;
+              </aside>
+              <div class="card-main">
+                <div class="pane-head"><h2>Reusable TrustGate Badge <span class="pane-count">1-line JS</span></h2></div>
+                <div class="badge-strip">
+                  <div class="badge-preview-box"><div id="badge-live-preview"></div></div>
+                  <pre id="widget-code-snippet" class="code-box">&lt;div id="trustgate-badge"&gt;&lt;/div&gt;
 &lt;script src="https://trustgate-agentic-web.vercel.app/trustgate-badge.js"
         data-site="self"
         data-target="#trustgate-badge"&gt;&lt;/script&gt;</pre>
+                </div>
+              </div>
             </div>
-          </div>
-        </article>
-      </div>
+          </article>
 
-      <!-- Skiff Editorial 3-Column Trust Strip (exact Skiff rhythm below the stacked deck) -->
-      <div class="skiff-pillars">
-        <div class="skiff-pillars-headline">
-          Essential tools that protect your
-          <button type="button" class="inline-app-chip" data-deck-jump="0">Safety Label</button>
-          <button type="button" class="inline-app-chip" data-deck-jump="1">Conformance</button>
-          <button type="button" class="inline-app-chip" data-deck-jump="2">Permissions</button>
-          <button type="button" class="inline-app-chip" data-deck-jump="3">Badge</button>
+          <!-- CARD 2: PERMISSION GATE -->
+          <article class="deck-card" data-deck-card="2" data-slot="1" id="permission-gate">
+            <div class="deck-bar" data-deck-trigger="2">
+              <div class="deck-bar-left">
+                <span class="app-tile tile-green" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                </span>
+                <span class="deck-app-meta">
+                  <strong>Permission Gate</strong>
+                  <span>Visitor Consent</span>
+                </span>
+              </div>
+              <div class="deck-bar-mid">
+                <span class="crumb">Policy</span>
+                <span class="crumb-sep">›</span>
+                <strong class="crumb-active">Allow · Ask First · Block</strong>
+              </div>
+              <div class="deck-bar-right">
+                <span class="bar-btn-ghost">SHA-256</span>
+                <span class="bar-btn-black">Controls</span>
+              </div>
+            </div>
+            <div class="deck-body">
+              <aside class="card-sidebar" aria-label="Workspace navigation">
+                <button type="button" class="sidebar-primary-btn" data-trigger-btn="export-report-btn">Export Report</button>
+                <div class="sidebar-group-title">WORKSPACE</div>
+                <div class="sidebar-nav">
+                  <button type="button" class="sidebar-item" data-deck-jump="0"><span>Safety Label</span><span class="sidebar-num">4</span></button>
+                  <button type="button" class="sidebar-item" data-deck-jump="1"><span>Conformance</span><span class="sidebar-num">6</span></button>
+                  <button type="button" class="sidebar-item is-active" data-deck-jump="2"><span>Permissions</span><span class="sidebar-num">Gate</span></button>
+                  <button type="button" class="sidebar-item" data-deck-jump="3"><span>Embed Badge</span><span class="sidebar-num">JS</span></button>
+                  <a class="sidebar-item" href="#assistant"><span>3-Agent AI</span><span class="sidebar-num">Live</span></a>
+                </div>
+              </aside>
+              <div class="card-main">
+                <div class="pane-head"><h2>Per-Tool Permission Gate</h2></div>
+                <div id="permission-list" class="perm-list"></div>
+                <div class="export-bar">
+                  <span id="export-digest-line" class="export-digest">
+                    Export generates a SHA-256 hashed Trust Report after explicit confirmation.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 1: CONFORMANCE & PROMPT-INJECTION RISK SCAN -->
+          <article class="deck-card" data-deck-card="1" data-slot="2" id="conformance-ledger">
+            <div class="deck-bar" data-deck-trigger="1">
+              <div class="deck-bar-left">
+                <span class="app-tile tile-plum" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                </span>
+                <span class="deck-app-meta">
+                  <strong>Conformance</strong>
+                  <span>MVP Profile 0.3</span>
+                </span>
+              </div>
+              <div class="deck-bar-mid">
+                <span class="crumb">Stage-1</span>
+                <span class="crumb-sep">›</span>
+                <strong class="crumb-active">Manifest &amp; Prompt-Injection Scan</strong>
+                <span class="verified-dot">✓</span>
+              </div>
+              <div class="deck-bar-right">
+                <span id="findings-count" class="badge badge-pass">0 risks</span>
+                <span class="bar-btn-black">Inspect</span>
+              </div>
+            </div>
+            <div class="deck-body">
+              <aside class="card-sidebar" aria-label="Workspace navigation">
+                <button type="button" class="sidebar-primary-btn" data-trigger-btn="export-report-btn">Export Report</button>
+                <div class="sidebar-group-title">WORKSPACE</div>
+                <div class="sidebar-nav">
+                  <button type="button" class="sidebar-item" data-deck-jump="0"><span>Safety Label</span><span class="sidebar-num">4</span></button>
+                  <button type="button" class="sidebar-item is-active" data-deck-jump="1"><span>Conformance</span><span class="sidebar-num">6</span></button>
+                  <button type="button" class="sidebar-item" data-deck-jump="2"><span>Permissions</span><span class="sidebar-num">Gate</span></button>
+                  <button type="button" class="sidebar-item" data-deck-jump="3"><span>Embed Badge</span><span class="sidebar-num">JS</span></button>
+                  <a class="sidebar-item" href="#assistant"><span>3-Agent AI</span><span class="sidebar-num">Live</span></a>
+                </div>
+              </aside>
+              <div class="card-main">
+                <div class="split-rows">
+                  <div>
+                    <div class="pane-head"><h2>Stage-1 Conformance <span class="pane-count">MVP 0.3</span></h2></div>
+                    <ul id="conformance-list" class="ledger-list"></ul>
+                  </div>
+                  <div>
+                    <div class="pane-head"><h2>Prompt-Injection &amp; Risk Scan</h2></div>
+                    <div id="findings-list" class="ledger-list"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 0 (Front Active): SAFETY LABEL -->
+          <article class="deck-card" data-deck-card="0" data-slot="3" id="safety-label">
+            <div class="deck-bar" data-deck-trigger="0">
+              <div class="deck-bar-left">
+                <span class="app-tile tile-blue" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+                </span>
+                <span class="deck-app-meta">
+                  <strong>Safety Label</strong>
+                  <span>TrustGate</span>
+                </span>
+              </div>
+              <div class="deck-bar-mid">
+                <span class="crumb" id="audited-brand">TrustGate</span>
+                <span class="crumb-sep">›</span>
+                <span class="crumb-url" id="chrome-live-url">https://trustgate-agentic-web.vercel.app/</span>
+              </div>
+              <div class="deck-bar-right">
+                <span id="audited-verdict-badge" class="badge badge-pass">Stage-1 Ready</span>
+                <span id="chrome-live-pill" class="bar-btn-black">100/100</span>
+              </div>
+            </div>
+            <div class="deck-body">
+              <aside class="card-sidebar" aria-label="Workspace navigation">
+                <button id="export-report-btn" type="button" class="sidebar-primary-btn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>
+                  Export Report
+                </button>
+                <div class="sidebar-quick">
+                  <button type="button" class="sidebar-quick-btn" data-trigger-btn="preset-self">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                    Live Self-Check
+                  </button>
+                  <button type="button" class="sidebar-quick-btn" data-trigger-btn="preset-attack">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><line x1="12" x2="12" y1="9" y2="13" /></svg>
+                    Test Attack
+                  </button>
+                </div>
+                <div class="sidebar-group-title">WORKSPACE</div>
+                <div class="sidebar-nav">
+                  <button type="button" class="sidebar-item is-active" data-deck-jump="0"><span>Safety Label</span><span class="sidebar-num">4</span></button>
+                  <button type="button" class="sidebar-item" data-deck-jump="1"><span>Conformance</span><span class="sidebar-num">6</span></button>
+                  <button type="button" class="sidebar-item" data-deck-jump="2"><span>Permissions</span><span class="sidebar-num">Gate</span></button>
+                  <button type="button" class="sidebar-item" data-deck-jump="3"><span>Embed Badge</span><span class="sidebar-num">JS</span></button>
+                  <a class="sidebar-item" href="#assistant"><span>3-Agent AI</span><span class="sidebar-num">Live</span></a>
+                </div>
+                <div class="sidebar-scores">
+                  <div class="score-mini"><span>Conformance</span><strong id="conformance-score">—</strong></div>
+                  <div class="score-mini"><span>Security</span><strong id="security-score">—</strong></div>
+                </div>
+              </aside>
+              <div class="card-main">
+                <div class="pane-head">
+                  <h2>Safety Label <span class="pane-count">4</span></h2>
+                  <span id="audited-url" class="pane-url">Loading target…</span>
+                </div>
+                <div id="safety-cards-grid" class="safety-cards"></div>
+              </div>
+            </div>
+          </article>
         </div>
+      </section>
+
+      <!-- 2. SKIFF EDITORIAL FEATURE STRIP (Exact part_01.png) -->
+      <section class="skiff-pillars-section" aria-label="TrustGate privacy guarantees">
+        <div class="skiff-pillars-headline">
+          <span>Essential checks that protect your</span>
+          <button type="button" class="app-inline-link color-blue" data-deck-jump="0">
+            <span class="app-tile-sm tile-blue" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+            </span>
+            Safety
+          </button>
+          <button type="button" class="app-inline-link color-plum" data-deck-jump="1">
+            <span class="app-tile-sm tile-plum" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+            </span>
+            Conformance
+          </button>
+          <button type="button" class="app-inline-link color-green" data-deck-jump="2">
+            <span class="app-tile-sm tile-green" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+            </span>
+            Permissions
+          </button>
+          <button type="button" class="app-inline-link color-coral" data-deck-jump="3">
+            <span class="app-tile-sm tile-coral" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+            </span>
+            Badge
+          </button>
+        </div>
+
         <div class="skiff-pillars-grid">
           <div>
             <h3>Browser-native BYOK</h3>
-            <p>Your LLM API key stays in your browser and goes directly to the provider you choose — never through a TrustGate proxy.</p>
+            <p>Your LLM API key stays in your browser and goes directly to the provider you choose — never through a TrustGate server.</p>
           </div>
           <div>
-            <h3>Zero trackers or telemetry</h3>
-            <p>Every manifest fetch, CORS inspection, and prompt-injection scan runs locally on your machine with zero server logging.</p>
+            <h3>No trackers or telemetry</h3>
+            <p>Every manifest fetch, CORS check, and prompt-injection scan runs locally on your machine with zero logging or analytics.</p>
           </div>
           <div>
-            <h3>Stage-1 verified &amp; open</h3>
-            <p>Passes Open Agentic Web MVP Profile 0.3 conformance checks and exports verifiable SHA-256 Trust Reports on consent.</p>
+            <h3>Open &amp; Stage-1 audited</h3>
+            <p>Built for Open Agentic Web MVP Profile 0.3 with verifiable SHA-256 Trust Reports exported only after explicit consent.</p>
           </div>
         </div>
-      </div>
+      </section>
+
+      <!-- 3. SKIFF WHITE FEATURE CARD: LIVE 3-AGENT BROWSER RUNTIME (Exact part_01.png) -->
+      <section id="assistant" class="skiff-feature-card" aria-labelledby="assistant-heading">
+        <div class="feature-card-head">
+          <div>
+            <span class="feature-kicker">3-AGENT RUNTIME</span>
+            <h2 id="assistant-heading">Browser-native 3-agent audit assistant</h2>
+            <p>
+              Runs <code>trustgate_front</code>, <code>spec_conformance_auditor</code>, and
+              <code>security_risk_analyst</code> right inside your browser using your own LLM key.
+            </p>
+          </div>
+          <a class="feature-arrow" href="#top" aria-label="Back to top">↗</a>
+        </div>
+
+        <p id="assistant-status" role="status">
+          Connecting TrustGate's 3-agent browser runtime…
+        </p>
+
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <!-- 4. SKIFF DARK OBSIDIAN OPEN-SOURCE VERIFICATION BAND (Exact part_05.png) -->
+      <section class="skiff-dark-band" aria-label="Transparent and audited verification">
+        <div class="dark-band-top">
+          <div class="dark-band-copy">
+            <h2>
+              Transparent, audited, &amp;<br />
+              <span class="amber-accent">open agentic</span>
+            </h2>
+            <p>
+              Trust is more than a promise. Anyone can inspect our published manifest, 3-agent
+              network, and browser-side SHA-256 Trust Report verification.
+            </p>
+            <div class="dark-band-actions">
+              <a class="dark-pill-btn" href="./agent-manifest.json" target="_blank" rel="noopener">Inspect agent-manifest.json</a>
+              <a class="dark-pill-btn" href="./trustgate.network.json" target="_blank" rel="noopener">View 3-agent network</a>
+            </div>
+          </div>
+          <div class="dark-code-stack">
+            <pre class="dark-code-card"><span class="tok-kw">const</span> manifest = <span class="tok-kw">await</span> <span class="tok-fn">fetch</span>(<span class="tok-str">`${origin}/agent-manifest.json`</span>);
+<span class="tok-kw">const</span> report   = <span class="tok-fn">evaluateAuditPayload</span>(manifest, network, links);
+<span class="tok-kw">const</span> digest   = <span class="tok-kw">await</span> <span class="tok-fn">sha256Hex</span>(<span class="tok-fn">JSON.stringify</span>(report));</pre>
+            <div class="dark-code-note">
+              // Every audit runs 100% client-side in your browser.<br />
+              // Remote URLs require explicit consent; exports require explicit confirmation.
+            </div>
+          </div>
+        </div>
+
+        <div class="dark-band-cards">
+          <div class="dark-sub-card">
+            <div class="dark-sub-head">
+              <div>
+                <h3>TrustGate Auditor</h3>
+                <p>Verifies HTTPS, CORS, BYOK routing, peer policy, and prompt-injection patterns in milliseconds.</p>
+              </div>
+              <a class="dark-arrow" href="#inspector-stage" aria-label="Open Auditor">↗</a>
+            </div>
+            <div class="dark-mini-preview">
+              <div class="dark-mini-row"><span>Manifest</span><strong>agent-manifest.json · 200 OK</strong></div>
+              <div class="dark-mini-row"><span>CORS</span><strong>Access-Control-Allow-Origin: *</strong></div>
+              <div class="dark-mini-row"><span>Peer Policy</span><strong>Closed · Explicit visitor consent</strong></div>
+            </div>
+          </div>
+
+          <div class="dark-sub-card">
+            <div class="dark-sub-head">
+              <div>
+                <h3>TrustGate Badge UI</h3>
+                <p>Drop a single script tag on any Open Agentic Website to display a live, self-verifying safety badge.</p>
+              </div>
+              <button type="button" class="dark-arrow" data-deck-jump="3" aria-label="Open Badge Card">↗</button>
+            </div>
+            <div class="dark-ui-swatches">
+              <span class="swatch-tile tile-coral"></span>
+              <span class="swatch-tile tile-green"></span>
+              <span class="swatch-tile tile-blue"></span>
+              <span class="swatch-tile tile-plum"></span>
+              <span class="swatch-code">trustgate-badge.js</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SKIFF REALISTIC WHITE-SCREEN MOBILE IPHONE + 5-TILE ECOSYSTEM STRIP (Exact part_06.png & part_10.png) -->
+      <section class="skiff-mobile-section" aria-label="Live mobile inspector">
+        <div class="mobile-split">
+          <div class="mobile-copy">
+            <h2>Inspect on mobile</h2>
+            <p>
+              Every Safety Label, conformance check, and tool permission updates live in real time —
+              even on mobile screens with zero trackers or server proxies.
+            </p>
+            <button type="button" class="coral-link-btn" data-trigger-btn="preset-self">
+              Run live self-check →
+            </button>
+          </div>
+
+          <!-- Realistic Crisp White-Screen iPhone Frame (Exact Skiff part_06 / part_10) -->
+          <div class="skiff-iphone" aria-label="Live Mobile TrustGate Preview">
+            <div class="skiff-iphone-screen">
+              <div class="iphone-topbar">
+                <strong id="mobile-brand">TrustGate</strong>
+                <span id="mobile-status-badge" class="badge badge-pass">Safe</span>
+              </div>
+              <div class="iphone-search">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                <span id="mobile-url-text">trustgate-agentic-web.vercel.app</span>
+              </div>
+              <div class="iphone-row">
+                <span class="app-tile-sm tile-blue">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+                </span>
+                <div class="iphone-row-text">
+                  <strong>Conformance &amp; Security</strong>
+                  <span id="mobile-scores">100/100 · 100/100</span>
+                </div>
+              </div>
+              <div class="iphone-row">
+                <span class="app-tile-sm tile-plum">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                </span>
+                <div class="iphone-row-text">
+                  <strong>Prompt-Injection Scan</strong>
+                  <span id="mobile-risks">0 risks detected</span>
+                </div>
+              </div>
+              <div class="iphone-row">
+                <span class="app-tile-sm tile-green">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                </span>
+                <div class="iphone-row-text">
+                  <strong>Peer Policy &amp; BYOK</strong>
+                  <span id="mobile-policy">Closed · Direct BYOK</span>
+                </div>
+              </div>
+              <div class="iphone-row">
+                <span class="app-tile-sm tile-coral">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                </span>
+                <div class="iphone-row-text">
+                  <strong>Gated Site Actions</strong>
+                  <span id="mobile-tools">5 gated tools</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skiff 5-Tile Ecosystem Circuit Banner (Exact part_06.png) -->
+        <div class="skiff-ecosystem-banner">
+          <div class="eco-copy">
+            <h3>Built for Open Agentic Web builders</h3>
+            <p>Drop TrustGate's verification badge on any MVP Profile 0.3 site or run a live browser audit before connecting your BYOK model.</p>
+            <button type="button" class="coral-link-btn" data-deck-jump="3">Get embed snippet →</button>
+          </div>
+          <div class="eco-tiles" aria-label="Supported ecosystem standards">
+            <span class="eco-tile eco-1" title="Open Agentic Web">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18" /></svg>
+            </span>
+            <span class="eco-tile eco-2" title="Mozilla Otari">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" /><circle cx="12" cy="12" r="3" /></svg>
+            </span>
+            <span class="eco-tile eco-3" title="Stage-1 Audited">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+            </span>
+            <span class="eco-tile eco-4" title="SHA-256 Trust Report">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+            </span>
+            <span class="eco-tile eco-5" title="WebMCP & BYOK">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e65539" stroke-width="2.2"><polygon points="12 3 20 20 12 16 4 20 12 3" /></svg>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SKIFF 4-APP DOCK & COMMUNITY CTA SHEET (Exact part_07.png) -->
+      <section class="skiff-cta-sheet" aria-label="Ready to audit">
+        <div class="skiff-app-dock" aria-label="Jump to workspace tool">
+          <button type="button" class="dock-tile tile-blue" data-deck-jump="0" title="Safety Label">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+          </button>
+          <button type="button" class="dock-tile tile-plum" data-deck-jump="1" title="Conformance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+          </button>
+          <button type="button" class="dock-tile tile-green" data-deck-jump="2" title="Permission Gate">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          </button>
+          <button type="button" class="dock-tile tile-coral" data-deck-jump="3" title="TrustGate Badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+          </button>
+        </div>
+        <h2>Inspect before you trust</h2>
+        <p>Audit any Open Agentic Website right in your browser — zero accounts, zero tracking, direct BYOK.</p>
+        <a class="skiff-black-cta" href="#top">Audit a site <span aria-hidden="true">→</span></a>
+      </section>
     </div>
 
-    <!-- Embedded 3-Agent Browser Runtime (Clean Skiff Architectural Sheet) -->
-    <section id="assistant" class="assistant-sheet" aria-labelledby="assistant-heading">
-      <div class="assistant-head">
-        <div>
-          <h2 id="assistant-heading">Ask TrustGate's 3-Agent Auditor</h2>
-          <p>
-            Runs <code>trustgate_front</code>, <code>spec_conformance_auditor</code>, and
-            <code>security_risk_analyst</code> right in your browser using your chosen LLM key.
-          </p>
-        </div>
-        <span class="badge badge-neutral">MVP Profile 0.3 Runtime</span>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>TrustGate · Built for the Open Agentic Web Challenge (MVP Profile 0.3)</span>
+        <span>
+          <a href="./agent-manifest.json">agent-manifest.json</a> ·
+          <a href="./trustgate.network.json">trustgate.network.json</a> ·
+          <a href="./links.json">links.json</a> ·
+          <a href="./trustgate-badge.js">trustgate-badge.js</a>
+        </span>
       </div>
-
-      <p id="assistant-status" role="status">
-        Connecting TrustGate's 3-agent browser runtime…
-      </p>
-
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
-        </div>
-        <div data-ns-slot="settings"></div>
-      </div>
-    </section>
+    </footer>
   </main>
 
   <dialog id="tg-confirm-dialog" class="tg-dialog" aria-labelledby="tg-dialog-title">
@@ -343,18 +662,6 @@
       </div>
     </div>
   </dialog>
-
-  <footer class="site-footer">
-    <div class="site-footer-inner">
-      <span>TrustGate · Built for the Open Agentic Web Challenge (MVP Profile 0.3)</span>
-      <span>
-        <a href="./agent-manifest.json">agent-manifest.json</a> ·
-        <a href="./trustgate.network.json">trustgate.network.json</a> ·
-        <a href="./links.json">links.json</a> ·
-        <a href="./trustgate-badge.js">trustgate-badge.js</a>
-      </span>
-    </div>
-  </footer>
 
   <script type="module" src="./script.js"></script>
   <script type="module" src="./site.js"></script>

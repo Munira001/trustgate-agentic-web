@@ -950,6 +950,11 @@ class TrustGateWorkbench {
 
     if (chromeUrl) chromeUrl.textContent = audit.targetUrl;
     if (chromePill) chromePill.textContent = `${audit.conformanceScore}/100`;
+    const mobileUrlText = document.querySelector("#mobile-url-text");
+    if (mobileUrlText) {
+      try { mobileUrlText.textContent = new URL(audit.targetUrl).host; }
+      catch { mobileUrlText.textContent = audit.targetUrl; }
+    }
     if (mobileBrand) mobileBrand.textContent = audit.brand.split("—")[0].trim();
     if (mobileStatus) {
       mobileStatus.className = "badge " + (audit.findings.length === 0 ? "badge-pass" : "badge-fail");
@@ -1250,31 +1255,61 @@ export class App {
       });
     });
 
+    // Interactive Skiff-style navbar dropdown menus (hover + click)
+    const dropdowns = Array.from(document.querySelectorAll("[data-dropdown]"));
+    const closeDropdowns = () => {
+      dropdowns.forEach((dd) => {
+        dd.classList.remove("is-open");
+        dd.querySelector("button")?.setAttribute("aria-expanded", "false");
+      });
+    };
+    dropdowns.forEach((dd) => {
+      const btn = dd.querySelector(".nav-link-btn");
+      if (btn) {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !dd.classList.contains("is-open");
+          closeDropdowns();
+          if (willOpen) {
+            dd.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      }
+      dd.addEventListener("mouseenter", () => {
+        closeDropdowns();
+        dd.classList.add("is-open");
+        btn?.setAttribute("aria-expanded", "true");
+      });
+      dd.addEventListener("mouseleave", () => {
+        dd.classList.remove("is-open");
+        btn?.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.addEventListener("click", closeDropdowns);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDropdowns();
+    });
+
+    // Trigger real buttons from sidebars, dropdowns, and mobile section
+    document.querySelectorAll("[data-trigger-btn]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeDropdowns();
+        const targetId = el.getAttribute("data-trigger-btn");
+        if (targetId) document.getElementById(targetId)?.click();
+      });
+    });
+
     document.querySelectorAll("[data-deck-jump]").forEach((btn) => {
       btn.addEventListener("click", (event) => {
+        event.preventDefault();
         event.stopPropagation();
+        closeDropdowns();
         const idx = Number(btn.getAttribute("data-deck-jump"));
         bringToFront(idx);
         document.getElementById("skiff-rotating-deck")?.scrollIntoView({ behavior: "smooth", block: "center" });
       });
-    });
-
-    // Also let top navbar anchor links rotate the matching deck card to the front
-    const navMap = {
-      "#safety-label": 0,
-      "#conformance-ledger": 1,
-      "#permission-gate": 2,
-      "#embed-badge": 3,
-    };
-    document.querySelectorAll(".basedash-top-actions a[href^='#']").forEach((link) => {
-      const href = link.getAttribute("href");
-      if (href && Object.prototype.hasOwnProperty.call(navMap, href)) {
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
-          bringToFront(navMap[href]);
-          document.getElementById("skiff-rotating-deck")?.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
-      }
     });
 
     applyOrder();
