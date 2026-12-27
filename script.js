@@ -1219,12 +1219,13 @@ export class App {
     const cards = Array.from(document.querySelectorAll(".deck-card[data-deck-card]"));
     if (!cards.length) return;
 
-    // Order array holds card indices from furthest back (slot 0) to front active (slot 3)
+    const cardMap = new Map(cards.map((c) => [Number(c.getAttribute("data-deck-card")), c]));
+    // Order array holds card IDs from furthest back (slot 0) to front active (slot 3)
     let order = [3, 2, 1, 0];
 
     const applyOrder = () => {
-      order.forEach((cardIdx, slotIdx) => {
-        const card = cards[cardIdx];
+      order.forEach((cardId, slotIdx) => {
+        const card = cardMap.get(cardId);
         if (card) card.setAttribute("data-slot", String(slotIdx));
       });
       const frontIdx = order[order.length - 1];
