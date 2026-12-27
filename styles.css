@@ -1540,3 +1540,26 @@ body {
 [data-theme="light"] .tg-dialog-details { background: #f4f4f6; color: #18181b; }
 [data-theme="light"] .btn-outline { color: #0a0a0c; border-color: rgba(10, 10, 12, 0.2); }
 [data-theme="light"] .btn-solid-dark { background: #0a0a0c; color: #ffffff; }
+
+/* Light Mode Hero Form, Subtitle, Presets & Status Contrast */
+[data-theme="light"] .basedash-sub { color: #3f3f46 !important; }
+[data-theme="light"] .basedash-audit-form {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border: 1px solid rgba(10, 10, 12, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 12px 32px rgba(15, 15, 25, 0.06) !important;
+}
+[data-theme="light"] .basedash-audit-input { color: #0a0a0c !important; }
+[data-theme="light"] .basedash-audit-input::placeholder { color: #71717a !important; }
+[data-theme="light"] .chip-btn {
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: #18181b !important;
+  border: 1px solid rgba(10, 10, 12, 0.15) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 3px 10px rgba(15, 15, 25, 0.05) !important;
+}
+[data-theme="light"] .chip-btn:hover,
+[data-theme="light"] .chip-btn.is-active {
+  background: #0a0a0c !important;
+  color: #ffffff !important;
+  border-color: #0a0a0c !important;
+}
+[data-theme="light"] .audit-status-line { color: #52525b !important; }
