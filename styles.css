@@ -811,6 +811,9 @@ body {
   color: #ffffff !important;
 }
 #assistant .ns-anode:hover { border-color: rgba(255, 255, 255, 0.28) !important; }
+#assistant .ns-anode .ns-aicon,
+#assistant .ns-tbox .ns-ticon,
+#assistant .ns-w-icon { display: none !important; }
 #assistant .ns-aname { color: #ffffff !important; }
 #assistant .ns-arole,
 #assistant .ns-aaddr,
