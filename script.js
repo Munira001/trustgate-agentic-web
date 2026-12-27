@@ -1122,39 +1122,46 @@ export class App {
     };
 
     const drawFrame = () => {
+      const isLight = document.documentElement.dataset.theme === "light";
       ctx.clearRect(0, 0, width, height);
 
-      // Pure obsidian matte studio base
-      ctx.fillStyle = "#030304";
+      // Studio base: Pure obsidian (Dark) or Luxury architectural alabaster (Light)
+      ctx.fillStyle = isLight ? "#f4f4f6" : "#030304";
       ctx.fillRect(0, 0, width, height);
 
-      // Flowing monochrome platinum/silver caustic light plumes (zero neon/AI colors)
+      // Flowing monochrome caustic light plumes (zero neon/AI colors)
       const plumes = [
         {
           x: width * (0.28 + Math.sin(t * 0.42) * 0.22),
           y: height * (0.24 + Math.cos(t * 0.31) * 0.14),
           r: Math.max(width, height) * 0.44,
-          a: 0.14,
+          a: isLight ? 0.55 : 0.14,
         },
         {
           x: width * (0.74 + Math.cos(t * 0.36) * 0.2),
           y: height * (0.58 + Math.sin(t * 0.29) * 0.18),
           r: Math.max(width, height) * 0.48,
-          a: 0.11,
+          a: isLight ? 0.45 : 0.11,
         },
         {
           x: width * (0.5 + Math.sin(t * 0.24 + 1.4) * 0.26),
           y: height * (0.86 + Math.cos(t * 0.38) * 0.1),
           r: Math.max(width, height) * 0.4,
-          a: 0.09,
+          a: isLight ? 0.38 : 0.09,
         },
       ];
 
       for (const p of plumes) {
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        g.addColorStop(0, `rgba(255, 255, 255, ${p.a})`);
-        g.addColorStop(0.42, `rgba(212, 212, 220, ${p.a * 0.36})`);
-        g.addColorStop(1, "rgba(3, 3, 4, 0)");
+        if (isLight) {
+          g.addColorStop(0, `rgba(255, 255, 255, ${p.a})`);
+          g.addColorStop(0.45, `rgba(218, 218, 226, ${p.a * 0.5})`);
+          g.addColorStop(1, "rgba(244, 244, 246, 0)");
+        } else {
+          g.addColorStop(0, `rgba(255, 255, 255, ${p.a})`);
+          g.addColorStop(0.42, `rgba(212, 212, 220, ${p.a * 0.36})`);
+          g.addColorStop(1, "rgba(3, 3, 4, 0)");
+        }
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, width, height);
       }
@@ -1172,7 +1179,9 @@ export class App {
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = `rgba(255, 255, 255, ${0.065 - w * 0.014})`;
+        ctx.strokeStyle = isLight
+          ? `rgba(17, 17, 22, ${0.06 - w * 0.014})`
+          : `rgba(255, 255, 255, ${0.065 - w * 0.014})`;
         ctx.lineWidth = 1.25;
         ctx.stroke();
       }
@@ -1181,7 +1190,7 @@ export class App {
       // Subtle monochrome architectural drafting grid with gentle drift
       const spacing = 52;
       const offsetY = (t * 8) % spacing;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.032)";
+      ctx.strokeStyle = isLight ? "rgba(17, 17, 22, 0.038)" : "rgba(255, 255, 255, 0.032)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = 0; x <= width; x += spacing) {
@@ -1314,6 +1323,32 @@ export class App {
     });
 
     applyOrder();
+
+    // Luxury Dark / Light mode toggle with persistent preference
+    const toggleBtn = document.getElementById("theme-toggle");
+    const toggleLabel = toggleBtn?.querySelector(".theme-toggle-label");
+    const applyTheme = (mode) => {
+      const next = mode === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("trustgate_theme", next); } catch {}
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-label", next === "light" ? "Switch to dark mode" : "Switch to light mode");
+      }
+      if (toggleLabel) {
+        toggleLabel.textContent = next === "light" ? "Dark" : "Light";
+      }
+    };
+
+    const urlTheme = new URLSearchParams(window.location.search).get("theme");
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem("trustgate_theme"); } catch {}
+    applyTheme(urlTheme === "light" || urlTheme === "dark" ? urlTheme : savedTheme || "dark");
+
+    toggleBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      applyTheme(current === "light" ? "dark" : "light");
+    });
   };
 
   if (document.readyState === "loading") {
