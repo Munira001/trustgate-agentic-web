@@ -550,6 +550,67 @@ class TrustGateWorkbench {
         }
       });
     }
+
+    const copyShareBtn = document.querySelector("#copy-share-link-btn");
+    if (copyShareBtn) {
+      copyShareBtn.addEventListener("click", async () => {
+        const target = this.state.currentAudit?.targetUrl || window.location.href;
+        const shareUrl = `${window.location.origin}${window.location.pathname}?audit=${encodeURIComponent(target)}`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          copyShareBtn.textContent = "Copied Link";
+          setTimeout(() => {
+            copyShareBtn.textContent = "Copy Audit Link";
+          }, 1800);
+        } catch (_err) {
+          copyShareBtn.textContent = "Copy from URL bar";
+        }
+      });
+    }
+
+    const copyPatchBtn = document.querySelector("#copy-fix-patch-btn");
+    if (copyPatchBtn) {
+      copyPatchBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const audit = this.state.currentAudit;
+        if (!audit) return;
+        const blockedTools = Object.entries(audit.permissions || {})
+          .filter(([, v]) => v === "block")
+          .map(([k]) => k);
+        const safeTools = (audit.discoveredTools || [])
+          .map((t) => t.name)
+          .filter((name) => !blockedTools.includes(name));
+        const patch = {
+          agent_manifest_patch: {
+            brand: audit.brand,
+            peer_policy: { mode: "closed", deny_origins: [] },
+            allowed_peers: [],
+            deployment: { mode: "static", self_contained_runtime: true, browser_mock: false, direct_byok: true },
+            actions: { version: 1, module: "./site-actions.js", agentTools: safeTools },
+          },
+          vercel_cors_patch: {
+            headers: [
+              {
+                source: "/(.*)",
+                headers: [
+                  { key: "Access-Control-Allow-Origin", value: "*" },
+                  { key: "Access-Control-Allow-Methods", value: "GET, HEAD, OPTIONS" },
+                ],
+              },
+            ],
+          },
+        };
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(patch, null, 2));
+          copyPatchBtn.textContent = "Copied Patch";
+          setTimeout(() => {
+            copyPatchBtn.textContent = "Copy Fix Patch";
+          }, 1800);
+        } catch (_err) {
+          copyPatchBtn.textContent = "Copy failed";
+        }
+      });
+    }
   }
 
   confirmExportInPage(audit) {
