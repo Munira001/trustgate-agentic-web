@@ -121,6 +121,9 @@
           <button id="preset-attack" type="button" class="chip-btn">
             Prompt-Injection Fixture
           </button>
+          <button id="copy-share-link-btn" type="button" class="chip-btn">
+            Copy Audit Link
+          </button>
         </div>
         <span id="audit-status-line" class="audit-status-line" role="status">
           Running initial live self-audit…
@@ -433,6 +436,53 @@
           <div>
             <h3>Open &amp; Stage-1 audited</h3>
             <p>Built for Open Agentic Web MVP Profile 0.3 with verifiable SHA-256 Trust Reports exported only after explicit consent.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2B. INTERACTIVE AGENT-NETWORK TOPOLOGY GRAPH & ONE-CLICK REMEDIATION PATCHES -->
+      <section id="topology-remediation" class="skiff-feature-card topology-remediation-card" aria-labelledby="topology-heading">
+        <div class="feature-card-head">
+          <div>
+            <span class="feature-kicker">LIVE TOPOLOGY &amp; AUTO-REMEDIATION</span>
+            <h2 id="topology-heading">Agent-network topology &amp; one-click site patches</h2>
+            <p>
+              Visualizes every agent, tool permission, and peer boundary on the active audit — and generates
+              ready-to-paste <code>agent-manifest.json</code> and CORS fixes for any failed Stage-1 check.
+            </p>
+          </div>
+          <div class="topology-legend" aria-label="Topology legend">
+            <span class="legend-pill legend-allow">Allow / Verified</span>
+            <span class="legend-pill legend-ask">Ask First / Warn</span>
+            <span class="legend-pill legend-block">Block / Risk</span>
+          </div>
+        </div>
+
+        <div class="topology-split">
+          <div class="topology-panel">
+            <div class="topology-panel-head">
+              <strong>Live Agent-Network Map</strong>
+              <span id="topology-summary" class="topology-meta">3 agents · 5 tools · Closed peers</span>
+            </div>
+            <div id="topology-svg-wrap" class="topology-svg-wrap" role="img" aria-label="Interactive agent-network topology diagram"></div>
+          </div>
+
+          <div class="remediation-panel">
+            <div class="topology-panel-head">
+              <strong>One-Click Fix My Site</strong>
+              <div class="patch-tabs" role="tablist" aria-label="Patch file selector">
+                <button type="button" class="patch-tab is-active" data-patch-tab="manifest" role="tab" aria-selected="true">agent-manifest.json</button>
+                <button type="button" class="patch-tab" data-patch-tab="cors" role="tab" aria-selected="false">vercel.json CORS</button>
+              </div>
+            </div>
+            <p id="remediation-summary" class="remediation-summary">
+              Checking active audit for manifest and CORS remediation opportunities…
+            </p>
+            <pre id="remediation-code" class="patch-code"></pre>
+            <div class="remediation-actions">
+              <button id="copy-patch-btn" type="button" class="bar-btn-black">Copy Patch</button>
+              <button id="copy-audit-permalink-btn" type="button" class="bar-btn-ghost">Copy Shareable Audit Link</button>
+            </div>
           </div>
         </div>
       </section>

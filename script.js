@@ -450,6 +450,15 @@ function evaluateAuditPayload({ targetUrl, manifestUrl, manifest, network, links
     permissions[t.name] = t.defaultPermission;
   }
 
+  const agentNodes = toolsList
+    .filter((t) => t && typeof t.instructions === "string")
+    .map((t) => ({
+      name: t.name,
+      isFront: t.name === primaryNet.front_man,
+      hasRisk: findings.some((f) => f.title.includes(`(${t.name})`)),
+    }));
+  const allowedPeers = Array.isArray(manifest && manifest.allowed_peers) ? manifest.allowed_peers : [];
+
   return {
     auditId,
     auditedAt: new Date().toISOString(),
@@ -461,7 +470,11 @@ function evaluateAuditPayload({ targetUrl, manifestUrl, manifest, network, links
     stage1Ready: conformancePoints >= 80 && !hasCriticalPromptRisk,
     peerMode,
     directByok,
-    agentCount: toolsList.filter((t) => t && t.instructions).length,
+    corsHeader,
+    frontMan: primaryNet.front_man || "unknown",
+    agentNodes,
+    allowedPeers,
+    agentCount: agentNodes.length,
     checks,
     findings,
     safetyLabel,
@@ -476,6 +489,7 @@ class TrustGateWorkbench {
       statusMessage: "Ready to inspect any public Open Agentic Website.",
       currentAudit: null,
       lastExport: null,
+      activePatchTab: "manifest",
       version: 1,
     };
     this.initDom();
@@ -547,6 +561,59 @@ class TrustGateWorkbench {
           }, 1800);
         } catch (_err) {
           copyWidgetBtn.textContent = "Select & copy above";
+        }
+      });
+    }
+
+    const copyShareUrl = async (btn, defaultLabel) => {
+      const target = this.state.currentAudit?.targetUrl || window.location.href;
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const shareUrl = `${base}?audit=${encodeURIComponent(target)}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        btn.textContent = "Copied audit link";
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 1800);
+      } catch (_err) {
+        btn.textContent = "Copy from address bar";
+      }
+    };
+
+    const heroShareBtn = document.querySelector("#copy-share-link-btn");
+    if (heroShareBtn) {
+      heroShareBtn.addEventListener("click", () => copyShareUrl(heroShareBtn, "Copy Audit Link"));
+    }
+
+    const panelShareBtn = document.querySelector("#copy-audit-permalink-btn");
+    if (panelShareBtn) {
+      panelShareBtn.addEventListener("click", () => copyShareUrl(panelShareBtn, "Copy Shareable Audit Link"));
+    }
+
+    document.querySelectorAll("[data-patch-tab]").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        this.state.activePatchTab = tabBtn.dataset.patchTab || "manifest";
+        document.querySelectorAll("[data-patch-tab]").forEach((b) => {
+          const active = b.dataset.patchTab === this.state.activePatchTab;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        if (this.state.currentAudit) this.renderRemediationPatch(this.state.currentAudit);
+      });
+    });
+
+    const copyPatchBtn = document.querySelector("#copy-patch-btn");
+    if (copyPatchBtn) {
+      copyPatchBtn.addEventListener("click", async () => {
+        const code = document.querySelector("#remediation-code")?.textContent || "";
+        try {
+          await navigator.clipboard.writeText(code);
+          copyPatchBtn.textContent = "Copied patch";
+          setTimeout(() => {
+            copyPatchBtn.textContent = "Copy Patch";
+          }, 1800);
+        } catch (_err) {
+          copyPatchBtn.textContent = "Select & copy above";
         }
       });
     }
@@ -1091,6 +1158,186 @@ class TrustGateWorkbench {
         ? `Last exported: ${this.state.lastExport.auditId} · SHA-256 ${this.state.lastExport.sha256.slice(0, 18)}…`
         : "Export generates a SHA-256 hashed Trust Report after explicit confirmation.";
     }
+
+    this.renderTopologyGraph(audit);
+    this.renderRemediationPatch(audit);
+  }
+
+  renderTopologyGraph(audit) {
+    const wrap = document.querySelector("#topology-svg-wrap");
+    const summaryEl = document.querySelector("#topology-summary");
+    if (!wrap) return;
+
+    const agents = (audit.agentNodes && audit.agentNodes.length)
+      ? audit.agentNodes
+      : [{ name: audit.frontMan || "front_agent", isFront: true, hasRisk: audit.findings.length > 0 }];
+    const tools = audit.discoveredTools || [];
+    const peerRisk = audit.peerMode !== "closed" || (audit.allowedPeers && audit.allowedPeers.length > 0);
+    const peerLabel = audit.peerMode === "closed"
+      ? "Closed Peer Policy (0 external)"
+      : `Open Peers (${(audit.allowedPeers || []).length || "any"})`;
+
+    if (summaryEl) {
+      summaryEl.textContent = `${agents.length} agent${agents.length === 1 ? "" : "s"} · ${tools.length} tool${tools.length === 1 ? "" : "s"} · ${audit.peerMode === "closed" ? "Closed peers" : "Open peers"}`;
+    }
+
+    const rightItems = [
+      ...tools.map((t) => {
+        const perm = audit.permissions[t.name] || "ask";
+        return {
+          label: `website_${t.name}`,
+          sub: `${t.effect} · ${perm.toUpperCase()}`,
+          tone: perm === "allow" ? "allow" : perm === "block" ? "block" : "ask",
+        };
+      }),
+      {
+        label: "Peer Boundary",
+        sub: peerLabel,
+        tone: peerRisk ? "block" : "allow",
+      },
+    ];
+
+    const rowCount = Math.max(agents.length, rightItems.length, 2);
+    const height = Math.max(248, rowCount * 54 + 34);
+    const width = 620;
+    const toneColor = (tone) =>
+      tone === "allow" ? "#10b981" : tone === "block" ? "#ef4444" : "#f59e0b";
+
+    const visitorY = height / 2;
+    const agentCoords = agents.map((a, i) => ({
+      ...a,
+      x: 205,
+      y: ((i + 1) * height) / (agents.length + 1),
+    }));
+    const rightCoords = rightItems.map((r, i) => ({
+      ...r,
+      x: 425,
+      y: ((i + 1) * height) / (rightItems.length + 1),
+    }));
+
+    const frontCoord = agentCoords.find((a) => a.isFront) || agentCoords[0];
+    const paths = [];
+
+    paths.push(
+      `<path d="M 148 ${visitorY} C 176 ${visitorY}, 176 ${frontCoord.y}, 205 ${frontCoord.y}" fill="none" stroke="${audit.directByok ? "#10b981" : "#f59e0b"}" stroke-width="2" stroke-opacity="0.72" />`
+    );
+
+    for (const a of agentCoords) {
+      if (a === frontCoord) continue;
+      paths.push(
+        `<path d="M 358 ${frontCoord.y} C 382 ${frontCoord.y}, 382 ${a.y}, 358 ${a.y}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" stroke-opacity="0.65" />`
+      );
+    }
+
+    for (const r of rightCoords) {
+      const col = toneColor(r.tone);
+      paths.push(
+        `<path d="M 358 ${frontCoord.y} C 392 ${frontCoord.y}, 392 ${r.y}, 425 ${r.y}" fill="none" stroke="${col}" stroke-width="1.75" stroke-opacity="0.7" ${r.tone === "block" ? 'stroke-dasharray="5 3"' : ""} />`
+      );
+    }
+
+    const nodeRect = (x, y, w, h, title, sub, dotCol) => `
+      <g transform="translate(${x}, ${y - h / 2})">
+        <rect width="${w}" height="${h}" rx="10" class="topo-node-bg" stroke="${dotCol}" stroke-opacity="0.55" stroke-width="1.2" />
+        <circle cx="13" cy="${h / 2}" r="4" fill="${dotCol}" />
+        <text x="24" y="${h / 2 - 2}" class="topo-node-title">${escapeHtml(title.length > 22 ? title.slice(0, 21) + "…" : title)}</text>
+        <text x="24" y="${h / 2 + 12}" class="topo-node-sub">${escapeHtml(sub.length > 25 ? sub.slice(0, 24) + "…" : sub)}</text>
+      </g>`;
+
+    const visitorNode = nodeRect(
+      10,
+      visitorY,
+      138,
+      44,
+      "Visitor Browser",
+      audit.directByok ? "BYOK Isolated" : "Check BYOK",
+      audit.directByok ? "#10b981" : "#f59e0b"
+    );
+    const agentNodesSvg = agentCoords
+      .map((a) =>
+        nodeRect(
+          a.x,
+          a.y,
+          153,
+          44,
+          a.name,
+          a.hasRisk ? "Prompt threat" : a.isFront ? "front_man · Clean" : "Specialist · Clean",
+          a.hasRisk ? "#ef4444" : "#10b981"
+        )
+      )
+      .join("");
+    const rightNodesSvg = rightCoords
+      .map((r) => nodeRect(r.x, r.y, 185, 42, r.label, r.sub, toneColor(r.tone)))
+      .join("");
+
+    wrap.innerHTML = `<svg viewBox="0 0 ${width} ${height}" class="topology-svg" xmlns="http://www.w3.org/2000/svg">${paths.join("")}${visitorNode}${agentNodesSvg}${rightNodesSvg}</svg>`;
+  }
+
+  renderRemediationPatch(audit) {
+    const summaryEl = document.querySelector("#remediation-summary");
+    const codeEl = document.querySelector("#remediation-code");
+    if (!codeEl) return;
+
+    const tab = this.state.activePatchTab || "manifest";
+    const blockedTools = Object.entries(audit.permissions || {})
+      .filter(([, v]) => v === "block")
+      .map(([k]) => k);
+    const needsHardening = !audit.stage1Ready || audit.findings.length > 0 || audit.peerMode !== "closed" || !audit.directByok;
+
+    if (summaryEl) {
+      summaryEl.textContent = needsHardening
+        ? `Generated hardened ${tab === "manifest" ? "agent-manifest.json" : "vercel.json CORS"} patch fixing ${audit.findings.length} finding(s) for ${audit.brand}.`
+        : `All Stage-1 checks pass for ${audit.brand}. Use this verified ${tab === "manifest" ? "manifest template" : "CORS header config"} as your production reference.`;
+    }
+
+    if (tab === "cors") {
+      codeEl.textContent = JSON.stringify(
+        {
+          headers: [
+            {
+              source: "/(.*)",
+              headers: [
+                { key: "Access-Control-Allow-Origin", value: "*" },
+                { key: "Access-Control-Allow-Methods", value: "GET, HEAD, OPTIONS" },
+                { key: "Access-Control-Allow-Headers", value: "Content-Type, Accept, Origin" },
+              ],
+            },
+          ],
+        },
+        null,
+        2
+      );
+      return;
+    }
+
+    const safeTools = (audit.discoveredTools || [])
+      .map((t) => t.name)
+      .filter((name) => !blockedTools.includes(name));
+
+    codeEl.textContent = JSON.stringify(
+      {
+        brand: audit.brand,
+        peer_policy: {
+          mode: "closed",
+          deny_origins: [],
+          note: "Hardened by TrustGate: blocks arbitrary cross-site agent exfiltration.",
+        },
+        allowed_peers: [],
+        deployment: {
+          mode: "static",
+          self_contained_runtime: true,
+          browser_mock: false,
+          direct_byok: true,
+        },
+        actions: {
+          version: 1,
+          module: "./site-actions.js",
+          agentTools: safeTools,
+        },
+      },
+      null,
+      2
+    );
   }
 }
 
