@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — TrustGate</title>
+  <meta name="description" content="Privacy Policy for TrustGate, the client-side safety label and permission shield for the Open Agentic Web." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c10;
+      --surface: #12141b;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px 72px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .top-link:hover { color: var(--accent); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 28px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 28px 0 8px;
+      letter-spacing: -0.01em;
+    }
+    p, li {
+      color: #d1d5db;
+      font-size: 15px;
+    }
+    ul { padding-left: 20px; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #fff;
+    }
+    a { color: #e5e7eb; }
+    footer {
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="top-link" href="./">← Back to TrustGate</a>
+    <article class="card">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: January 2, 2027 · Project: TrustGate (Open Agentic Web — MVP Profile 0.3)</p>
+
+      <p>TrustGate is built as a <strong>100% client-side, zero-backend Open Agentic Website</strong>. Protecting visitor privacy and API-key sovereignty is the core engineering principle of this project.</p>
+
+      <h2>1. Zero Backend &amp; No Personal Data Collection</h2>
+      <p>TrustGate does not operate an application database, require user accounts, or collect personal information (such as names, email addresses, payment details, or audit logs). All conformance checks, prompt-injection scans, and permission controls execute strictly inside your web browser.</p>
+
+      <h2>2. Direct BYOK (Bring Your Own Key) API-Key Privacy</h2>
+      <p>When you optionally use the embedded 3-Agent Browser Runtime with your own API key (such as <strong>Mozilla Otari</strong>, <strong>OpenAI</strong>, <strong>Anthropic</strong>, or <strong>OpenRouter</strong>):</p>
+      <ul>
+        <li>Your key stays strictly inside your browser session and is sent directly from your browser to the model provider you selected.</li>
+        <li>TrustGate has no backend server and never receives, logs, proxies, or stores your API keys or chat prompts.</li>
+        <li>Any requests you send directly to a third-party model provider are governed by that provider's own privacy policy.</li>
+      </ul>
+
+      <h2>3. Zero Tracking Cookies (No Cookie Banner Required)</h2>
+      <p>TrustGate sets <strong>zero advertising, analytics, or cross-site tracking cookies</strong>. Because no tracking cookies are used, no intrusive cookie-consent pop-up is needed. Only optional browser storage (<code>localStorage</code> / <code>sessionStorage</code>) is used locally on your device to remember your interface preferences (such as dark/light theme and per-tool <code>Allow</code>, <code>Ask First</code>, or <code>Block</code> permissions).</p>
+
+      <h2>4. Auditing External Open Agentic Websites</h2>
+      <p>When you enter a public URL to audit, your browser makes direct HTTPS/CORS read requests for that site's public files (such as <code>agent-manifest.json</code>, <code>*.network.json</code>, and <code>links.json</code>). TrustGate does not record which URLs you inspect. External sites you query receive standard browser HTTP requests governed by their respective hosting and privacy policies.</p>
+
+      <h2>5. Local SHA-256 Trust Reports</h2>
+      <p>Trust Reports are hashed locally in your browser using the Web Crypto API (<code>SHA-256</code>) and downloaded directly to your device only after your explicit confirmation. No copy of any report is uploaded to TrustGate.</p>
+
+      <h2>6. Hosting &amp; Open Source Transparency</h2>
+      <p>Static files for TrustGate are served over HTTPS via Vercel. Standard infrastructure access logs handled by the static host are governed by <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel's Privacy Policy</a>. TrustGate's complete source code is publicly auditable under the MIT License at <a href="https://github.com/Munira001/trustgate-agentic-web" target="_blank" rel="noopener noreferrer">github.com/Munira001/trustgate-agentic-web</a>.</p>
+    </article>
+
+    <footer>
+      <span>© 2026–2027 TrustGate · Munira Mohammed</span>
+      <span><a href="./">Home</a> · <a href="./terms.html">Terms of Use</a> · <a href="https://github.com/Munira001/trustgate-agentic-web/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></span>
+    </footer>
+  </main>
+</body>
+</html>
