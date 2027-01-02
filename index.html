@@ -642,6 +642,40 @@
     </div>
   </dialog>
 
+  <div id="tg-terms-bar" role="region" aria-label="Terms and Privacy acceptance" style="position:fixed;right:20px;bottom:20px;z-index:9999;max-width:380px;background:#111319;color:#f3f4f6;border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,0.38);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:13px;line-height:1.5;display:none;">
+    <div style="font-weight:600;margin-bottom:6px;color:#fff;">Terms &amp; Privacy · TrustGate</div>
+    <p style="margin:0 0 10px;color:#cbd5e1;">TrustGate runs 100% in your browser with zero tracking cookies and direct BYOK privacy. Please review and accept before connecting an API key.</p>
+    <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:12px;cursor:pointer;color:#e5e7eb;">
+      <input id="tg-terms-check" type="checkbox" style="margin-top:3px;accent-color:#ffffff;" />
+      <span>I agree to the <a href="./terms.html" style="color:#fff;text-decoration:underline;">Terms of Use</a> and <a href="./privacy.html" style="color:#fff;text-decoration:underline;">Privacy Policy</a>.</span>
+    </label>
+    <button id="tg-terms-accept" type="button" disabled style="width:100%;padding:9px 14px;border-radius:10px;border:none;background:#ffffff;color:#0b0c10;font-weight:600;font-size:13px;cursor:not-allowed;opacity:0.45;transition:opacity .15s ease;">Accept &amp; Continue</button>
+  </div>
+  <script>
+    (function () {
+      const KEY = "trustgate_terms_accepted_2027";
+      const bar = document.getElementById("tg-terms-bar");
+      const chk = document.getElementById("tg-terms-check");
+      const btn = document.getElementById("tg-terms-accept");
+      if (!bar || !chk || !btn) return;
+      try {
+        if (!localStorage.getItem(KEY)) bar.style.display = "block";
+      } catch (_) {
+        bar.style.display = "block";
+      }
+      chk.addEventListener("change", () => {
+        btn.disabled = !chk.checked;
+        btn.style.opacity = chk.checked ? "1" : "0.45";
+        btn.style.cursor = chk.checked ? "pointer" : "not-allowed";
+      });
+      btn.addEventListener("click", () => {
+        if (!chk.checked) return;
+        try { localStorage.setItem(KEY, "1"); } catch (_) {}
+        bar.style.display = "none";
+      });
+    })();
+  </script>
+
   <script type="module" src="./script.js"></script>
   <script type="module" src="./site.js"></script>
   <script src="./trustgate-badge.js" data-site="self" data-target="#badge-live-preview"></script>
